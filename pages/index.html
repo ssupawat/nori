@@ -127,6 +127,55 @@
   footer.site a{color:var(--muted)}
   footer.site a:hover{color:var(--ink)}
   :where(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+  .hero{min-height:0;padding:clamp(40px,7vw,72px) 0 clamp(20px,3vw,28px)}
+  .btn.ghost{border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  .btn.ghost:hover{background:var(--well)}
+  .wide{max-width:1140px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  .showcase{padding-bottom:clamp(36px,6vw,64px)}
+  .show-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+  .show-tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);
+    color:var(--muted);border-radius:99px;padding:6px 14px;cursor:pointer}
+  .show-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .show-grid{display:grid;grid-template-columns:minmax(0,6fr) 56px minmax(0,8fr);align-items:center}
+  .flow .dn{display:none}
+  @media (max-width:900px){.show-grid{grid-template-columns:1fr}.flow{margin:10px auto}.flow .rt{display:none}.flow .dn{display:block}}
+  .flow{text-align:center;font-size:11px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+  .flow b{display:block;font-size:22px;font-weight:400;color:var(--ink);line-height:1}
+  .xl{border:1px solid #d4d4d8;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.18)}
+  .xl-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#107c41;color:#fff;font-size:12.5px}
+  .xl-bar .ico{width:16px;height:16px;border-radius:3px;background:#fff;color:#107c41;font-weight:800;font-size:11px;
+    display:inline-flex;align-items:center;justify-content:center}
+  .xl-scroll{overflow-x:auto}
+  .xl table{border-collapse:collapse;width:100%;font-size:12px;font-family:Calibri,Carlito,system-ui,sans-serif}
+  .xl th,.xl td{border:1px solid #e4e4e7;padding:4px 7px;white-space:nowrap;text-align:left}
+  .xl thead th{background:#f4f4f5;color:#71717a;font-weight:400;text-align:center;font-size:11px;padding:2px 8px}
+  .xl tbody th{background:#f4f4f5;color:#71717a;font-weight:400;text-align:center;width:28px;font-size:11px}
+  .xl tr.hdr td{font-weight:700}
+  .xl td.num{text-align:right}
+  .xl tr.more td,.xl tr.more th{color:#a1a1aa}
+  .xl-sheets{display:flex;gap:2px;padding:0 6px;background:#f4f4f5;border-top:1px solid #e4e4e7;font-size:12px}
+  .xl-sheets span{padding:4px 12px;color:#71717a}
+  .xl-sheets span.on{background:#fff;color:#107c41;font-weight:600;border-bottom:2px solid #107c41}
+  .browser{border:1px solid #d4d4d8;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -14px rgba(0,0,0,.25);margin:0}
+  .browser-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#f4f4f5;border-bottom:1px solid #e4e4e7}
+  .browser-bar i{width:9px;height:9px;border-radius:50%;background:#d4d4d8}
+  .browser-bar .url{margin-left:8px;flex:1;background:#fff;border-radius:6px;padding:2px 10px;font-size:12px;color:var(--muted);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .browser img{display:block;width:100%;height:auto;aspect-ratio:1200/760}
+  .show-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+  .show-cap a{color:var(--ink);font-weight:600}
+  .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:clamp(30px,5vw,48px)}
+  @media (max-width:820px){.apps{grid-template-columns:1fr}}
+  .app-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper);
+    text-decoration:none;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+  .app-card:hover{box-shadow:0 10px 28px -14px rgba(0,0,0,.3);transform:translateY(-2px)}
+  .app-card .thumb{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+  .app-card .thumb img{display:block;width:165%;max-width:none;height:auto;margin:-2% 0 0 -6%}
+  .app-card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .app-card b{font-size:16px}
+  .app-card .sheets{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+  .app-card p{margin:0;font-size:14px;color:var(--muted)}
+  .app-card .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -154,7 +203,8 @@
         and an admin dashboard.</p>
         <div class="ctas">
           <a class="btn primary" href="#quickstart">Get started</a>
-          <p class="friction"><a href="https://demo.runnori.com" target="_blank" rel="noopener">Try the live demo</a> &middot; sign in as admin / demo1234 &middot; resets every hour &middot; apps built on it: <a href="clinic/">clinic</a>, <a href="factory/">factory</a>, <a href="cafe/">cafe</a></p>
+          <a class="btn ghost" href="https://demo.runnori.com" target="_blank" rel="noopener">Try the live demo</a>
+          <p class="friction">admin / demo1234 &middot; resets every hour</p>
           <p class="friction">One binary &middot; self-hosting stays free forever</p>
         </div>
         <div class="swatchline">
@@ -168,6 +218,28 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="wide showcase" id="showcase">
+    <div class="show-tabs" role="tablist" aria-label="Example workbooks">
+      <button type="button" role="tab" data-show="clinic" aria-selected="true">Clinic</button>
+      <button type="button" role="tab" data-show="factory" aria-selected="false">Factory</button>
+      <button type="button" role="tab" data-show="cafe" aria-selected="false">Coffee shop</button>
+    </div>
+    <div class="show-grid">
+      <div class="xl">
+        <div class="xl-bar"><span class="ico">X</span><span id="xl-name">clinic.xlsx</span></div>
+        <div class="xl-scroll"><table id="xl-table"></table></div>
+        <div class="xl-sheets" id="xl-sheets"></div>
+      </div>
+      <div class="flow" aria-hidden="true"><b class="rt">&rarr;</b><b class="dn">&darr;</b>import</div>
+      <figure class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url" id="show-url">runnori.com/clinic</span></div>
+        <a id="show-link" href="clinic/"><img id="show-img" src="img/clinic.jpg" width="1200" height="760"
+          alt="The clinic front-desk app: today's queue in waiting, seen and done columns"></a>
+      </figure>
+    </div>
+    <div class="show-cap"><span id="show-text"></span><a id="show-open" href="clinic/">Open the app &rarr;</a></div>
   </div>
 
   <section id="why">
@@ -211,7 +283,7 @@
         <li><b>Import an .xlsx</b>
           <p>Every sheet becomes a table. The demo's clinic workbook is a real example.</p></li>
         <li><b>Build on the API</b>
-          <p>REST with sessions, roles, and revocable keys. Try a real query below. The docs are written for your coding agents: Claude Code, Cursor, Codex. The <a href="clinic/">clinic front desk</a>, the <a href="factory/">shop floor</a> and the <a href="cafe/">coffee counter</a> are each one HTML file on the demo's API.</p></li>
+          <p>REST with sessions, roles, and revocable keys. Try a real query below. The docs are written for your coding agents: Claude Code, Cursor, Codex.</p></li>
       </ol>
       <div class="play">
         <div class="req"><span class="m">GET</span>&nbsp;/api/tables/Orders/rows<span id="p-qs"></span></div>
@@ -241,8 +313,28 @@
     <div class="wrap">
       <h2>Where nori fits</h2>
       <p class="lede">Small teams run on workbooks: a few sheets, one per subject. Imported,
-      the workbook runs the place:</p>
-      <p class="storylabel">A small hospital ward</p>
+      the workbook runs the place. Three of them, each a single HTML file on the live demo's API:</p>
+      <div class="apps">
+        <a class="app-card" href="clinic/">
+          <div class="thumb"><img src="img/clinic.jpg" width="1200" height="760" alt="Clinic front desk" loading="lazy"></div>
+          <div class="body"><b>Clinic front desk</b><span class="sheets">visits &middot; schedule &middot; staff</span>
+            <p>The counter calls the next patient, the head nurse publishes the rota, everyone finds a colleague's phone.</p>
+            <span class="go">Open the app &rarr;</span></div>
+        </a>
+        <a class="app-card" href="factory/">
+          <div class="thumb"><img src="img/factory.jpg" width="1200" height="760" alt="Factory shop floor" loading="lazy"></div>
+          <div class="body"><b>Factory shop floor</b><span class="sheets">work_orders &middot; machines &middot; downtime</span>
+            <p>Line leads log output as it happens, operators report stops, the plant manager sees where the hours went.</p>
+            <span class="go">Open the app &rarr;</span></div>
+        </a>
+        <a class="app-card" href="cafe/">
+          <div class="thumb"><img src="img/cafe.jpg" width="1200" height="760" alt="Coffee shop counter" loading="lazy"></div>
+          <div class="body"><b>Coffee shop</b><span class="sheets">menu &middot; orders &middot; stock</span>
+            <p>The counter takes orders, the bar works the queue, the owner sees what to reorder before the milk runs out.</p>
+            <span class="go">Open the app &rarr;</span></div>
+        </a>
+      </div>
+      <p class="storylabel">Messy sheets welcome: a small hospital ward</p>
       <div class="story stack">
         <div class="pane">
           <div class="tabs">
@@ -291,6 +383,62 @@ ADMIN_PASS=secret ./nori -addr :8080 -data ./data
 </footer>
 
 <script>
+(function(){
+  // The sheet on the left is the first rows of the workbook the app on the right runs on.
+  var SHOW={
+    clinic:{file:"clinic.xlsx",sheets:["visits","schedule","staff"],url:"runnori.com/clinic",
+      alt:"The clinic front-desk app: today's queue in waiting, seen and done columns",
+      text:"The visits sheet becomes the queue board: calling a patient is one PATCH.",
+      cols:["queue","patient","reason","nurse","status"],num:[0],
+      rows:[["101","patient-001","prescription","Mali","seen"],["102","patient-002","follow-up","Kanya","waiting"],
+            ["103","patient-003","follow-up","Somchai","seen"],["104","patient-004","checkup","Nok","done"],
+            ["105","patient-005","checkup","Kanya","waiting"]]},
+    factory:{file:"factory.xlsx",sheets:["work_orders","machines","downtime"],url:"runnori.com/factory",
+      alt:"The factory shop-floor app: work orders per line with progress bars",
+      text:"work_orders becomes a board per line: logging 50 pieces is {\"inc\": 50}.",
+      cols:["wo","product","line","qty_target","qty_done","status"],num:[3,4],
+      rows:[["WO-001","Shaft 12mm","Line A","1000","1000","done"],["WO-002","Gear 24T","Line A","300","300","done"],
+            ["WO-003","Bushing 30","Line A","200","40","running"],["WO-004","Shaft 12mm","Line A","800","560","running"],
+            ["WO-005","Gear 24T","Line A","200","0","planned"]]},
+    cafe:{file:"cafe.xlsx",sheets:["menu","orders","stock"],url:"runnori.com/cafe",
+      alt:"The coffee shop counter app: menu tiles and an order being built",
+      text:"The menu sheet becomes the counter: a sold-out item greys out on every till.",
+      cols:["item","category","price","available"],num:[2],
+      rows:[["Espresso","coffee","55","yes"],["Americano","coffee","60","yes"],["Latte","coffee","70","yes"],
+            ["Cappuccino","coffee","70","yes"],["Mocha","coffee","80","yes"]]}
+  };
+  function cell(tag,text,cls){var c=document.createElement(tag);c.textContent=text;if(cls)c.className=cls;return c;}
+  function show(key){
+    var d=SHOW[key],t=document.getElementById("xl-table");
+    t.replaceChildren();
+    var head=document.createElement("thead"),hr=document.createElement("tr");
+    hr.append(cell("th",""));
+    d.cols.forEach(function(_,i){hr.append(cell("th",String.fromCharCode(65+i)));});
+    head.append(hr);
+    var body=document.createElement("tbody");
+    var r1=document.createElement("tr");r1.className="hdr";r1.append(cell("th","1"));
+    d.cols.forEach(function(c){r1.append(cell("td",c));});body.append(r1);
+    d.rows.forEach(function(r,i){
+      var tr=document.createElement("tr");tr.append(cell("th",String(i+2)));
+      r.forEach(function(v,j){tr.append(cell("td",v,d.num.indexOf(j)>=0?"num":""));});body.append(tr);
+    });
+    var more=document.createElement("tr");more.className="more";more.append(cell("th",String(d.rows.length+2)));
+    d.cols.forEach(function(_,j){more.append(cell("td",j?"":"…"));});body.append(more);
+    t.append(head,body);
+    var sh=document.getElementById("xl-sheets");sh.replaceChildren();
+    d.sheets.forEach(function(n,i){sh.append(cell("span",n,i?"":"on"));});
+    document.getElementById("xl-name").textContent=d.file;
+    document.getElementById("show-url").textContent=d.url;
+    var img=document.getElementById("show-img");img.src="img/"+key+".jpg";img.alt=d.alt;
+    document.getElementById("show-link").href=key+"/";
+    document.getElementById("show-open").href=key+"/";
+    document.getElementById("show-text").textContent=d.text;
+    document.querySelectorAll(".show-tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.show===key);});
+  }
+  document.querySelectorAll(".show-tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.show);});});
+  ["factory","cafe"].forEach(function(k){var i=new Image();i.src="img/"+k+".jpg";});
+  show("clinic");
+})();
 function hexToHsl(hex){
   var v=parseInt(hex.slice(1),16),r=((v>>16)&255)/255,g=((v>>8)&255)/255,b=(v&255)/255;
   var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0;
