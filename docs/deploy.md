@@ -7,7 +7,7 @@ nori is one process over one file, so any host that hands you a disk works.
 ```sh
 fly launch --no-deploy                              # reads fly.toml
 fly volumes create nori_data --size 3 --region sin  # same region as the app
-fly secrets set ADMIN_PASS=...                      # required on first boot
+fly secrets set ADMIN_PASS=...                      # required on first boot, 8+ characters
 fly deploy --dockerfile Dockerfile.flyio --build-arg NORI_VERSION=v0.1.0-rc.1
 ```
 

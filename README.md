@@ -13,7 +13,7 @@ Run one binary, sign in as admin, import an .xlsx, and every sheet becomes a tab
 ```sh
 (cd ui && npm ci && npm run build)   # builds the dashboard (Node 22)
 go build -o nori .                   # or download a binary from GitHub Releases
-ADMIN_PASS=secret ./nori -addr :8080 -data ./data
+ADMIN_PASS=change-me ./nori -addr :8080 -data ./data   # admin password: 8+ characters
 ```
 
 Open http://localhost:8080, sign in as admin, then import an .xlsx (no file at hand: `GET /api/sample.xlsx` generates one).

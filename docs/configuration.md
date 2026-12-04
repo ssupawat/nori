@@ -22,7 +22,7 @@ Every flag has an environment-variable twin where one makes sense; nothing else 
 | `-trace` | off | - |
 | `-trust-proxy` | off | - |
 
-First run creates the admin account (`admin` / value of `ADMIN_PASS`, required: without it nori exits with an error instead of guessing). `nori -version` prints the build version.
+First run creates the admin account (`admin` / value of `ADMIN_PASS`, at least 8 characters, required: without it nori exits with an error instead of guessing). `nori -version` prints the build version.
 
 ## Subcommands
 
@@ -40,7 +40,7 @@ The data directory holds one bbolt file (`data.db`) with everything (tables, col
 Run nori under your own brand. The dashboard name, title, tagline, favicon, logo and accent color all follow the flags:
 
 ```sh
-ADMIN_PASS=secret ./nori \
+ADMIN_PASS=change-me ./nori \
   -brand-name acme -brand-tagline "your data, your brand" \
   -brand-color "#2563eb" -brand-logo-url https://example.com/logo.png
 ```
