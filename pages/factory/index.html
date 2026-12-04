@@ -42,6 +42,12 @@
   .login label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}
   .login input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px}
   .login .btn{width:100%;margin-top:18px;padding:10px}
+  .login .lead{margin:0 0 4px}
+  .login .try{font-size:15px;padding:12px}
+  .login .small{font-size:13px;margin:8px 0 0}
+  .login details{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+  .login summary{cursor:pointer;font-weight:600;font-size:14px}
+  .login details .note{font-size:13px;margin-top:12px}
   .login .demo{background:var(--well);border-radius:var(--radius);padding:12px 14px;margin-top:22px;font-size:13px;color:var(--muted)}
 
   .seed{max-width:560px;margin:clamp(30px,8vh,80px) auto;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
@@ -121,6 +127,7 @@
   .log .s{display:inline-block;width:4ch}
   .log .ok{color:#4ade80} .log .no{color:#f87171}
   .log .ms{color:#71717a}
+  @media (max-width:520px){#reset .long{display:none}}
 </style>
 </head>
 <body>
@@ -129,26 +136,32 @@
   <div class="wrap bar">
     <span class="brand"><img src="../favicon.png" alt="" width="22" height="22"> Shop floor <small>built on nori</small></span>
     <span class="who" id="who"></span>
+    <button class="btn" id="reset" hidden>Reset<span class="long"> sample data</span></button>
     <button class="btn" id="logout" hidden>Sign out</button>
     <a class="note about" href="../">About nori</a>
   </div>
 </header>
 
 <section class="login" id="login">
-  <h1>Sign in</h1>
-  <p class="note">This page is a plain HTML file. Everything it shows comes from the nori API, over fetch.</p>
-  <form id="login-form">
-    <label for="api">nori server</label>
-    <input id="api" value="https://demo.runnori.com" autocomplete="url" spellcheck="false">
-    <label for="user">Username</label>
-    <input id="user" value="admin" autocomplete="username">
-    <label for="pass">Password</label>
-    <input id="pass" type="password" value="demo1234" autocomplete="current-password">
-    <button class="btn primary" type="submit">Sign in</button>
-    <p class="err" id="login-err" role="alert"></p>
-  </form>
-  <div class="demo">The live demo signs you in as admin / demo1234 and resets every hour, so change anything you like.
-    On a real floor, line leads get editor accounts and the wall screen a viewer.</div>
+  <h1>Shop floor</h1>
+  <p class="note lead">A factory's shop floor: work orders by line, machine status and downtime. One HTML file: everything it shows comes from the nori API, over fetch.</p>
+  <button class="btn primary try" id="try-sample" type="button">Open with sample data</button>
+  <p class="note small">No sign-in. The sample data lives in this browser: change anything, nobody else sees it, and it stays until you reset it.</p>
+  <details id="connect">
+    <summary>Connect your own nori</summary>
+    <form id="login-form">
+      <label for="api">nori server</label>
+      <input id="api" type="url" placeholder="https://nori.example.com" autocomplete="url" spellcheck="false" required>
+      <label for="user">Username</label>
+      <input id="user" autocomplete="username" required>
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+    <p class="note">A server without the factory tables offers to import <a href="factory.xlsx" download>factory.xlsx</a> first. No server yet? <a href="https://github.com/ssupawat/nori#quick-start">Run nori</a>: one binary.</p>
+  </details>
+  <p class="err" id="login-err" role="alert"></p>
+  <div class="demo">On a real floor, line leads get editor accounts and the wall screen a viewer.</div>
 </section>
 
 <section class="seed wrap" id="seed" hidden>
@@ -231,10 +244,11 @@
 </dialog>
 
 <details class="log" id="log" hidden>
-  <summary><span>API requests</span><span class="last" id="log-last"></span></summary>
+  <summary><span id="log-title">API requests</span><span class="last" id="log-last"></span></summary>
   <ol id="log-list"></ol>
 </details>
 
+<script src="../shared/nori-sample.js"></script>
 <script>
 "use strict";
 // The whole backend is the nori API. Three tables from factory.xlsx:
@@ -244,10 +258,14 @@
 var TABLES = ["machines", "work_orders", "downtime"];
 var COLOR = {running: "var(--run)", idle: "var(--idle)", down: "var(--down)", planned: "var(--plan)", done: "var(--run)"};
 var REASONS = ["breakdown", "changeover", "material shortage", "quality check", "planned maintenance"];
-var REFRESH_MS = 30000; // the demo allows 60 requests a minute per visitor
+var REFRESH_MS = 30000; // a shared server sees other people's changes this often
 
 var api = sessionStorage.getItem("nori.api") || "";
 var token = sessionStorage.getItem("nori.token") || "";
+// "sample:" is the nori in pages/shared/nori-sample.js, running in this
+// page on sample.json; changes are kept in this browser's localStorage.
+var SAMPLE = "sample:";
+var sampleFetch = NoriSample.fetcher("factory", "sample.json");
 var state = {machines: [], orders: [], downtime: [], tab: "orders", flash: "", stopFor: null};
 var timer = 0;
 
@@ -272,20 +290,20 @@ function call(method, path, body) {
   if (token) opts.headers.Authorization = "Bearer " + token;
   if (body instanceof FormData) opts.body = body;
   else if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
-  return fetch(api + path, opts).then(function (res) {
+  return (api === SAMPLE ? sampleFetch : fetch)(api + path, opts).then(function (res) {
     logLine(method, path, res.status, performance.now() - t0);
     return res.json().catch(function () { return {}; }).then(function (data) {
       if (res.status === 401 && path !== "/api/login") { signOut("Your session ended. Sign in again."); }
       if (!res.ok) {
         var msg = data.error || ("HTTP " + res.status);
-        if (res.status === 429) msg = "Too many requests: the demo allows 60 a minute. Wait a moment.";
+        if (res.status === 429) msg = "Too many requests: this server limits each visitor per minute. Wait a moment.";
         throw new Error(msg);
       }
       return data;
     });
   }, function (e) {
     logLine(method, path, "ERR", performance.now() - t0);
-    throw new Error("Can't reach " + api + " (" + e.message + ")");
+    throw new Error(api === SAMPLE ? e.message : "Can't reach " + api + " (" + e.message + ")");
   });
 }
 function rowsOf(table, query) {
@@ -318,6 +336,18 @@ $("login-form").addEventListener("submit", function (e) {
     start();
   }).catch(function (err) { $("login-err").textContent = err.message; });
 });
+$("try-sample").addEventListener("click", function () {
+  $("login-err").textContent = "";
+  api = SAMPLE; token = "sample";
+  sessionStorage.setItem("nori.api", api);
+  sessionStorage.setItem("nori.token", token);
+  start();
+});
+$("reset").addEventListener("click", function () {
+  if (!confirm("Put the sample data back the way it started? The changes you made in this browser are dropped.")) return;
+  NoriSample.reset("factory");
+  start();
+});
 $("logout").addEventListener("click", function () {
   call("POST", "/api/logout").catch(function () {}).then(function () { signOut(""); });
 });
@@ -326,13 +356,19 @@ function signOut(msg) {
   token = "";
   sessionStorage.removeItem("nori.token");
   $("app").hidden = true; $("seed").hidden = true; $("logout").hidden = true; $("who").textContent = "";
+  $("reset").hidden = true;
+  if (api !== SAMPLE) $("connect").open = true;
   $("login").hidden = false;
   $("login-err").textContent = msg;
 }
 
 function start() {
   call("GET", "/api/me").then(function (me) {
-    $("who").textContent = me.username + " · " + me.role;
+    var sample = api === SAMPLE;
+    $("who").textContent = sample ? "sample data, in this browser" : me.username + " · " + me.role + " · " + api.replace(/^https?:\/\//, "");
+    $("reset").hidden = !sample;
+    $("logout").textContent = sample ? "Exit" : "Sign out";
+    $("log-title").textContent = sample ? "API requests (sample nori in this page)" : "API requests";
     $("login").hidden = true; $("logout").hidden = false;
     return call("GET", "/api/tables");
   }).then(function (tables) {
@@ -579,7 +615,7 @@ function renderDowntime(rows) {
   $("dt-table").replaceChildren(el("thead", {}, [head]), body);
 }
 
-if (token && api) { $("api").value = api; start(); }
+if (token && api) { if (api !== SAMPLE) $("api").value = api; start(); }
 </script>
 </body>
 </html>

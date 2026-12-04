@@ -253,7 +253,7 @@
         <div class="ctas">
           <a class="btn primary" href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">Get started</a>
           <a class="btn ghost" href="https://demo.runnori.com" target="_blank" rel="noopener">Try the live demo</a>
-          <p class="friction">Demo login admin / demo1234, resets every hour &middot; one binary, self-hosting free forever</p>
+          <p class="friction">Demo login admin / demo1234, on a shared server wiped now and then &middot; one binary, self-hosting free forever</p>
         </div>
       </div>
     </div>
@@ -340,7 +340,7 @@
         <li><b>Run it</b>
           <p>One binary, no database to set up. Downloads and the start command are in the <a href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">README</a>.</p></li>
         <li><b>Import an .xlsx</b>
-          <p>Every sheet becomes a table. The demo's clinic workbook is a real example.</p></li>
+          <p>Every sheet becomes a table. The clinic app's <a href="clinic/clinic.xlsx" download>clinic.xlsx</a> is a real example.</p></li>
         <li><b>Build on the API</b>
           <p>REST with sessions, roles, and revocable keys. The docs are written for your coding agents: Claude Code, Cursor, Codex.</p></li>
       </ol>
@@ -351,7 +351,8 @@
     <div class="wrap">
       <h2>Where nori fits</h2>
       <p class="lede">Small teams run on workbooks: a few sheets, one per subject. Imported,
-      the workbook runs the place. Three of them, each a single HTML file on the live demo's API:</p>
+      the workbook runs the place. Three of them, each a single HTML file on the nori API. They open on
+      sample data kept in your browser, yours to change, or on your own nori:</p>
       <div class="apps">
         <a class="app-card" href="clinic/">
           <div class="thumb"><img src="img/clinic.jpg" width="1200" height="760" alt="Clinic front desk" loading="lazy"></div>
@@ -402,6 +403,7 @@
   </div>
 </footer>
 
+<script src="shared/nori-sample.js"></script>
 <script>
 (function(){
   // The live stage: a table as nori's dashboard shows it, the API call an edit makes,
@@ -455,14 +457,11 @@
   function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t;}
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 
-  // ---- nori's rules for a number cell: "1,040" -> "1040", "lots" -> 400 ----
+  // ---- nori's rules for a cell, from the same file the example apps run on
+  // (shared/nori-sample.js, which mirrors internal/store/types.go) ----
   function normalize(col,raw){
-    var v=String(raw).trim();
-    if(!col.num||v==="")return {ok:true,v:v};
-    var t=v.replace(/,/g,"").replace(/\s+/g,"");
-    if(/^0\d/.test(t))return {ok:false,err:'column "'+col.n+'": "'+v+'" looks like a code (leading zero), not a number'};
-    if(!/^-?\d+(\.\d+)?$/.test(t))return {ok:false,err:'column "'+col.n+'": "'+v+'" is not a number'};
-    return {ok:true,v:String(Number(t))};
+    var r=NoriSample.normalize(col.num?"number":"text",raw);
+    return r.ok?r:{ok:false,err:'column "'+col.n+'": '+r.err};
   }
   function rowObj(i){
     var o={id:cur.ids[i]};cur.cols.forEach(function(c,j){o[c.n]=cur.rows[i][j];});

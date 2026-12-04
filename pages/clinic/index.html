@@ -41,6 +41,12 @@
   .login label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}
   .login input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px}
   .login .btn{width:100%;margin-top:18px;padding:10px}
+  .login .lead{margin:0 0 4px}
+  .login .try{font-size:15px;padding:12px}
+  .login .small{font-size:13px;margin:8px 0 0}
+  .login details{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+  .login summary{cursor:pointer;font-weight:600;font-size:14px}
+  .login details .note{font-size:13px;margin-top:12px}
   .login .demo{background:var(--well);border-radius:var(--radius);padding:12px 14px;margin-top:22px;font-size:13px;color:var(--muted)}
 
   /* tabs */
@@ -107,6 +113,10 @@
   .log .s{display:inline-block;width:4ch}
   .log .ok{color:#4ade80} .log .no{color:#f87171}
   .log .ms{color:#71717a}
+  .seed{max-width:560px;margin:clamp(30px,8vh,80px) auto;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+  .seed h2{margin:0 0 8px;font-size:20px}
+  .seed ul{margin:10px 0 16px;padding-left:20px;font-size:14px;color:var(--muted)}
+  @media (max-width:520px){#reset .long{display:none}}
 </style>
 </head>
 <body>
@@ -115,26 +125,45 @@
   <div class="wrap bar">
     <span class="brand"><img src="../favicon.png" alt="" width="22" height="22"> Clinic front desk <small>built on nori</small></span>
     <span class="who" id="who"></span>
+    <button class="btn" id="reset" hidden>Reset<span class="long"> sample data</span></button>
     <button class="btn" id="logout" hidden>Sign out</button>
     <a class="note about" href="../">About nori</a>
   </div>
 </header>
 
 <section class="login" id="login">
-  <h1>Sign in</h1>
-  <p class="note">This page is a plain HTML file. Everything it shows comes from the nori API, over fetch.</p>
-  <form id="login-form">
-    <label for="api">nori server</label>
-    <input id="api" value="https://demo.runnori.com" autocomplete="url" spellcheck="false">
-    <label for="user">Username</label>
-    <input id="user" value="admin" autocomplete="username">
-    <label for="pass">Password</label>
-    <input id="pass" type="password" value="demo1234" autocomplete="current-password">
-    <button class="btn primary" type="submit">Sign in</button>
-    <p class="err" id="login-err" role="alert"></p>
-  </form>
-  <div class="demo">The live demo signs you in as admin / demo1234 and resets every hour, so change anything you like.
-    In a real clinic each person gets an editor or viewer account instead.</div>
+  <h1>Clinic front desk</h1>
+  <p class="note lead">The front desk of a small clinic: today's queue, the week's rota and the staff list. One HTML file: everything it shows comes from the nori API, over fetch.</p>
+  <button class="btn primary try" id="try-sample" type="button">Open with sample data</button>
+  <p class="note small">No sign-in. The sample data lives in this browser: change anything, nobody else sees it, and it stays until you reset it.</p>
+  <details id="connect">
+    <summary>Connect your own nori</summary>
+    <form id="login-form">
+      <label for="api">nori server</label>
+      <input id="api" type="url" placeholder="https://nori.example.com" autocomplete="url" spellcheck="false" required>
+      <label for="user">Username</label>
+      <input id="user" autocomplete="username" required>
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+    <p class="note">A server without the clinic tables offers to import <a href="clinic.xlsx" download>clinic.xlsx</a> first. No server yet? <a href="https://github.com/ssupawat/nori#quick-start">Run nori</a>: one binary.</p>
+  </details>
+  <p class="err" id="login-err" role="alert"></p>
+  <div class="demo">In a real clinic each person gets an editor or viewer account instead.</div>
+</section>
+
+<section class="seed wrap" id="seed" hidden>
+  <h2>Load the clinic workbook</h2>
+  <p class="note">This server has no clinic tables yet. <a href="clinic.xlsx" download>clinic.xlsx</a> is the clinic's workbook, three sheets:</p>
+  <ul>
+    <li><b>visits</b>: queue, patient, reason, nurse, status</li>
+    <li><b>schedule</b>: day, shift, nurse, room, status</li>
+    <li><b>staff</b>: name, role, phone</li>
+  </ul>
+  <p class="note">Loading it is one request, <code>POST /api/import</code> with <code>mode=append</code>: every sheet becomes a table, number columns detected on the way. Admin only.</p>
+  <button class="btn primary" id="seed-btn">Import clinic.xlsx</button>
+  <p class="err" id="seed-err" role="alert"></p>
 </section>
 
 <div id="app" hidden>
@@ -190,24 +219,30 @@
 </dialog>
 
 <details class="log" id="log" hidden>
-  <summary><span>API requests</span><span class="last" id="log-last"></span></summary>
+  <summary><span id="log-title">API requests</span><span class="last" id="log-last"></span></summary>
   <ol id="log-list"></ol>
 </details>
 
+<script src="../shared/nori-sample.js"></script>
 <script>
 "use strict";
-// The whole backend is the nori API. Three tables from the demo's clinic workbook:
+// The whole backend is the nori API. Three tables from clinic.xlsx:
 //   visits   queue (number), patient, reason, nurse, status: waiting | seen | done
 //   schedule day, shift, room, nurse, status: draft | published
 //   staff    name, role, phone
+var TABLES = ["visits", "schedule", "staff"];
 var STATUS = ["waiting", "seen", "done"];
 var STATUS_COLOR = {waiting: "var(--waiting)", seen: "var(--seen)", done: "var(--done)"};
 var NEXT = {waiting: "seen", seen: "done"};
 var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-var REFRESH_MS = 20000; // the demo allows 60 requests a minute per visitor
+var REFRESH_MS = 20000; // a shared server sees other people's changes this often
 
 var api = sessionStorage.getItem("nori.api") || "";
 var token = sessionStorage.getItem("nori.token") || "";
+// "sample:" is the nori in pages/shared/nori-sample.js, running in this
+// page on sample.json; changes are kept in this browser's localStorage.
+var SAMPLE = "sample:";
+var sampleFetch = NoriSample.fetcher("clinic", "sample.json");
 var state = {visits: [], schedule: [], staff: [], tab: "queue", flash: ""};
 var timer = 0;
 
@@ -228,21 +263,22 @@ function call(method, path, body) {
   var t0 = performance.now();
   var opts = {method: method, headers: {}};
   if (token) opts.headers.Authorization = "Bearer " + token;
-  if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
-  return fetch(api + path, opts).then(function (res) {
+  if (body instanceof FormData) opts.body = body;
+  else if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  return (api === SAMPLE ? sampleFetch : fetch)(api + path, opts).then(function (res) {
     logLine(method, path, res.status, performance.now() - t0);
     return res.json().catch(function () { return {}; }).then(function (data) {
       if (res.status === 401 && path !== "/api/login") { signOut("Your session ended. Sign in again."); }
       if (!res.ok) {
         var msg = data.error || ("HTTP " + res.status);
-        if (res.status === 429) msg = "Too many requests: the demo allows 60 a minute. Wait a moment.";
+        if (res.status === 429) msg = "Too many requests: this server limits each visitor per minute. Wait a moment.";
         throw new Error(msg);
       }
       return data;
     });
   }, function (e) {
     logLine(method, path, "ERR", performance.now() - t0);
-    throw new Error("Can't reach " + api + " (" + e.message + ")");
+    throw new Error(api === SAMPLE ? e.message : "Can't reach " + api + " (" + e.message + ")");
   });
 }
 function rowsOf(table) {
@@ -276,6 +312,18 @@ $("login-form").addEventListener("submit", function (e) {
     start();
   }).catch(function (err) { $("login-err").textContent = err.message; });
 });
+$("try-sample").addEventListener("click", function () {
+  $("login-err").textContent = "";
+  api = SAMPLE; token = "sample";
+  sessionStorage.setItem("nori.api", api);
+  sessionStorage.setItem("nori.token", token);
+  start();
+});
+$("reset").addEventListener("click", function () {
+  if (!confirm("Put the sample data back the way it started? The changes you made in this browser are dropped.")) return;
+  NoriSample.reset("clinic");
+  start();
+});
 $("logout").addEventListener("click", function () {
   call("POST", "/api/logout").catch(function () {}).then(function () { signOut(""); });
 });
@@ -283,24 +331,57 @@ function signOut(msg) {
   clearInterval(timer);
   token = "";
   sessionStorage.removeItem("nori.token");
-  $("app").hidden = true; $("logout").hidden = true; $("who").textContent = "";
+  $("app").hidden = true; $("seed").hidden = true; $("logout").hidden = true; $("who").textContent = "";
+  $("reset").hidden = true;
+  if (api !== SAMPLE) $("connect").open = true;
   $("login").hidden = false;
   $("login-err").textContent = msg;
 }
 
 function start() {
   call("GET", "/api/me").then(function (me) {
-    $("who").textContent = me.username + " · " + me.role;
-    $("login").hidden = true; $("app").hidden = false; $("logout").hidden = false;
-    return Promise.all([rowsOf("visits"), rowsOf("schedule"), rowsOf("staff")]);
-  }).then(function (r) {
+    var sample = api === SAMPLE;
+    $("who").textContent = sample ? "sample data, in this browser" : me.username + " · " + me.role + " · " + api.replace(/^https?:\/\//, "");
+    $("reset").hidden = !sample;
+    $("logout").textContent = sample ? "Exit" : "Sign out";
+    $("log-title").textContent = sample ? "API requests (sample nori in this page)" : "API requests";
+    $("login").hidden = true; $("logout").hidden = false;
+    return call("GET", "/api/tables");
+  }).then(function (tables) {
+    var have = tables.map(function (t) { return t.name; });
+    if (TABLES.some(function (t) { return have.indexOf(t) < 0; })) { $("seed").hidden = false; return; }
+    return loadAll();
+  }).catch(function (err) { if (token) alert(err.message); });
+}
+
+// ---- first visit to a new server: the clinic tables are one import away ----
+$("seed-btn").addEventListener("click", function () {
+  var b = $("seed-btn");
+  b.disabled = true; $("seed-err").textContent = "";
+  fetch("clinic.xlsx").then(function (r) {
+    if (!r.ok) throw new Error("clinic.xlsx not found next to this page");
+    return r.blob();
+  }).then(function (blob) {
+    var fd = new FormData();
+    fd.append("mode", "append");
+    fd.append("file", blob, "clinic.xlsx");
+    return call("POST", "/api/import", fd);
+  }).then(function () {
+    $("seed").hidden = true;
+    return loadAll();
+  }).catch(function (err) { $("seed-err").textContent = err.message; b.disabled = false; });
+});
+
+function loadAll() {
+  return Promise.all([rowsOf("visits"), rowsOf("schedule"), rowsOf("staff")]).then(function (r) {
     state.visits = r[0]; state.schedule = r[1]; state.staff = r[2];
+    $("app").hidden = false;
     fillSelects();
     render();
     synced();
     clearInterval(timer);
     timer = setInterval(refreshQueue, REFRESH_MS);
-  }).catch(function (err) { if (token) alert(err.message); });
+  });
 }
 
 function refreshQueue() {
@@ -479,7 +560,7 @@ function renderStaff() {
   });
 }
 
-if (token && api) { $("api").value = api; start(); }
+if (token && api) { if (api !== SAMPLE) $("api").value = api; start(); }
 </script>
 </body>
 </html>
