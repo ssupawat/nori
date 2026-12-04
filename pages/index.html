@@ -131,39 +131,120 @@
   .btn.ghost{border:1px solid var(--line);background:var(--paper);color:var(--ink)}
   .btn.ghost:hover{background:var(--well)}
   .wide{max-width:1140px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-  .showcase{padding-bottom:clamp(36px,6vw,64px)}
-  .show-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+  .hero{padding:clamp(36px,5vw,60px) 0 clamp(18px,2.5vw,26px)}
+  .hero>div{max-width:920px;margin:0 auto;text-align:center}
+  .hero .sub{margin-left:auto;margin-right:auto}
+  .hero .ctas,.hero .swatchline{justify-content:center}
+  .hero .ctas .friction{flex-basis:100%;margin-top:2px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);
+    background:var(--paper);border-radius:99px;padding:4px 12px 4px 6px;margin-bottom:18px}
+  .eyebrow b{background:var(--brand,#18181b);color:var(--brand-on,#fff);border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:600}
+  .stage-wrap{max-width:1260px;padding-bottom:clamp(40px,6vw,72px)}
+  .stage-head{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
+  .stage-row{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;justify-content:center}
+  .stage-row .swatchline{margin:0}
+  .stage-row .sep{width:1px;height:22px;background:var(--line)}
+  @media (max-width:560px){.stage-row .sep{display:none}}
+  .show-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
   .show-tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);
     color:var(--muted);border-radius:99px;padding:6px 14px;cursor:pointer}
   .show-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .show-grid{display:grid;grid-template-columns:minmax(0,6fr) 56px minmax(0,8fr);align-items:center}
-  .flow .dn{display:none}
-  @media (max-width:900px){.show-grid{grid-template-columns:1fr}.flow{margin:10px auto}.flow .rt{display:none}.flow .dn{display:block}}
-  .flow{text-align:center;font-size:11px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
-  .flow b{display:block;font-size:22px;font-weight:400;color:var(--ink);line-height:1}
-  .xl{border:1px solid #d4d4d8;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.18)}
-  .xl-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#107c41;color:#fff;font-size:12.5px}
-  .xl-bar .ico{width:16px;height:16px;border-radius:3px;background:#fff;color:#107c41;font-weight:800;font-size:11px;
-    display:inline-flex;align-items:center;justify-content:center}
-  .xl-scroll{overflow-x:auto}
-  .xl table{border-collapse:collapse;width:100%;font-size:12px;font-family:Calibri,Carlito,system-ui,sans-serif}
-  .xl th,.xl td{border:1px solid #e4e4e7;padding:4px 7px;white-space:nowrap;text-align:left}
-  .xl thead th{background:#f4f4f5;color:#71717a;font-weight:400;text-align:center;font-size:11px;padding:2px 8px}
-  .xl tbody th{background:#f4f4f5;color:#71717a;font-weight:400;text-align:center;width:28px;font-size:11px}
-  .xl tr.hdr td{font-weight:700}
-  .xl td.num{text-align:right}
-  .xl tr.more td,.xl tr.more th{color:#a1a1aa}
-  .xl-sheets{display:flex;gap:2px;padding:0 6px;background:#f4f4f5;border-top:1px solid #e4e4e7;font-size:12px}
-  .xl-sheets span{padding:4px 12px;color:#71717a}
-  .xl-sheets span.on{background:#fff;color:#107c41;font-weight:600;border-bottom:2px solid #107c41}
-  .browser{border:1px solid #d4d4d8;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -14px rgba(0,0,0,.25);margin:0}
-  .browser-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#f4f4f5;border-bottom:1px solid #e4e4e7}
-  .browser-bar i{width:9px;height:9px;border-radius:50%;background:#d4d4d8}
-  .browser-bar .url{margin-left:8px;flex:1;background:#fff;border-radius:6px;padding:2px 10px;font-size:12px;color:var(--muted);
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .browser img{display:block;width:100%;height:auto;aspect-ratio:1200/760}
-  .show-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+  .hint{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:0;min-height:28px;justify-content:center;max-width:100%}
+  .hint .live{flex:none}
+  .hint .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:live 1.6s infinite}
+  .hint.yours .live{background:var(--brand,#18181b);animation:none}
+  @keyframes live{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .hint button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--ink)}
+  .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) 46px minmax(0,.72fr) 46px minmax(0,1.1fr);
+    align-items:stretch;padding:14px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(250,250,250,.9));
+    border:1px solid var(--line);box-shadow:0 30px 80px -40px rgba(0,0,0,.35)}
+  .panel{border:1px solid #d4d4d8;border-radius:12px;overflow:hidden;background:#fff;height:400px;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px -16px rgba(0,0,0,.22);transition:box-shadow .3s}
+  .panel.hot{box-shadow:0 0 0 3px color-mix(in srgb,var(--brand,#18181b) 25%,transparent),0 10px 30px -16px rgba(0,0,0,.22)}
+  .pbar{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:12.5px;border-bottom:1px solid #e4e4e7;background:#fafafa;white-space:nowrap}
+  .pbar .ttl{font-weight:600}
+  .pbar .sub2{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .pbar .pill{margin-left:auto;font-size:11px;border-radius:99px;padding:1px 8px;background:var(--brand,#18181b);color:var(--brand-on,#fff)}
+  .grid-scroll{overflow:auto;flex:1}
+  table.grid{border-collapse:collapse;width:max-content;min-width:100%;font-size:12px}
+  .grid th,.grid td{border:1px solid #ececef;padding:0;white-space:nowrap;text-align:left;height:30px}
+  .grid thead th{background:#f4f4f5;color:#71717a;font-weight:600;font-size:11.5px;padding:0 8px;position:sticky;top:0;z-index:1}
+  .grid tbody th{background:#fafafa;color:#a1a1aa;font-weight:400;text-align:center;width:28px;font-size:11px}
+  .cell{display:block;width:100%;min-width:100%;box-sizing:border-box;height:29px;border:0;background:transparent;font:inherit;color:var(--ink);padding:0 7px;outline:none}
+  .cell.n{text-align:right;font-variant-numeric:tabular-nums}
+  input.cell:focus,.cell.auto{box-shadow:inset 0 0 0 2px var(--brand,#18181b);background:#fff}
+  button.cell{cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  button.cell::after{content:"\25BE";color:#a1a1aa;font-size:10px}
+  button.cell:hover{background:#f4f4f5}
+  .cell.bad,input.cell.bad:focus{box-shadow:inset 0 0 0 2px #dc2626;background:#fef2f2}
+  .cell.ok{animation:okflash 1s ease-out}
+  @keyframes okflash{from{background:#dcfce7}to{background:transparent}}
+  .wire{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .wire i{position:relative;display:block;width:100%;height:2px;background:repeating-linear-gradient(90deg,#d4d4d8 0 4px,transparent 4px 8px)}
+  .wire i::after{content:"";position:absolute;top:-4px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--brand,#18181b);opacity:0}
+  .wire.go i::after{animation:packet .32s ease-in forwards}
+  .wire.go.err i::after{background:#dc2626}
+  @keyframes packet{0%{left:-5px;opacity:1}90%{opacity:1}100%{left:calc(100% - 5px);opacity:0}}
+  .wire span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--soft);letter-spacing:.04em}
+  .api{background:#0c0c0f;border-color:#27272a;color:#e4e4e7}
+  .api .pbar{background:#18181b;border-color:#27272a;color:#e4e4e7}
+  .api .pbar .sub2{color:#71717a}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.6}
+  .req{padding:10px 12px;border-bottom:1px solid #27272a;overflow-wrap:anywhere}
+  .req .m{font-weight:700;margin-right:6px}
+  .req .m.GET{color:#60a5fa}.req .m.PATCH{color:#facc15}
+  .req .reqbody{color:#a1a1aa;display:block;margin-top:2px}
+  .st{display:inline-block;margin-top:6px;border-radius:6px;padding:0 7px;font-weight:600}
+  .st.s2{background:rgba(34,197,94,.15);color:#4ade80}.st.s4{background:rgba(239,68,68,.18);color:#f87171}
+  .st .ms{color:#71717a;font-weight:400;margin-left:6px}
+  pre.resp2{margin:0;padding:10px 12px;overflow:auto;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+  .resp2 .k{color:#93c5fd}.resp2 .s{color:#bef264}.resp2 .n{color:#fda4af}.resp2 .e{color:#f87171}
+  .app-frame .pbar{background:#f4f4f5}
+  .app-frame .dots{display:flex;gap:5px}.app-frame .dots i{width:9px;height:9px;border-radius:50%;background:#d4d4d8}
+  .app-frame .url{flex:1;background:#fff;border-radius:6px;padding:2px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .app-root{flex:1;overflow:hidden;position:relative;padding:12px;font-size:12.5px}
+  .app-root::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(transparent,#fff);pointer-events:none}
+  .ah{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .ah b{font-size:14px}.ah .tag{font-size:11px;color:var(--muted)}
+  .ah .btnp{margin-left:auto;font-size:11px;border-radius:6px;padding:2px 9px;background:var(--brand,#18181b);color:var(--brand-on,#fff)}
+  .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .lane2{background:#f4f4f5;border-radius:9px;padding:7px;min-height:60px;display:grid;gap:6px;align-content:start}
+  .lane2 h4{margin:0 2px 2px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;display:flex;gap:6px;align-items:center}
+  .lane2 h4 small{font-weight:400;color:var(--muted)}
+  .dot2{width:7px;height:7px;border-radius:50%}
+  .crd{background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:6px 8px;display:grid;gap:1px}
+  .crd .big{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:15px;line-height:1.1}
+  .crd .t{font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .crd .m2{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .crd.hit,.tl.hit{animation:hit 1.4s ease-out}
+  @keyframes hit{0%{box-shadow:0 0 0 3px #facc15;background:#fefce8}100%{box-shadow:0 0 0 0 transparent}}
+  .meter2{height:5px;background:#e4e4e7;border-radius:99px;overflow:hidden;margin-top:4px}
+  .meter2 i{display:block;height:100%;background:var(--brand,#18181b);border-radius:99px}
+  .chip2{justify-self:start;font-size:10px;border-radius:99px;padding:0 6px;border:1px solid currentColor;margin-top:3px}
+  .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .kp div{border:1px solid #e4e4e7;border-radius:8px;padding:5px 8px}
+  .kp b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px}
+  .kp span{font-size:10.5px;color:var(--muted)}
+  .tiles2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+  .catl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 2px}
+  .tl{border:1px solid #e4e4e7;border-radius:8px;padding:7px 8px;background:#fff;display:grid;gap:1px}
+  .tl b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tl span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
+  .tl.out{background:#f4f4f5;opacity:.55}
+  .tl.out span{color:#dc2626}
+  .show-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
   .show-cap a{color:var(--ink);font-weight:600}
+  @media (max-width:1100px){
+    .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+    .wire{display:none}
+    .api{grid-column:1 / -1;grid-row:2;height:auto;max-height:220px}
+  }
+  @media (max-width:720px){
+    .stage{grid-template-columns:1fr;padding:10px}
+    .api{grid-row:auto}
+    .panel{height:auto}.grid-scroll{max-height:300px}.app-root{min-height:300px}
+  }
+  @media (prefers-reduced-motion:reduce){.hint .live{animation:none}.wire.go i::after{animation:none}}
   .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:clamp(30px,5vw,48px)}
   @media (max-width:820px){.apps{grid-template-columns:1fr}}
   .app-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper);
@@ -197,6 +278,7 @@
   <div class="wrap">
     <div class="hero">
       <div>
+        <span class="eyebrow"><b>live</b> Edit the table below and watch the app change</span>
         <h1>Import a spreadsheet, get an API.</h1>
         <p class="sub">nori is a single-binary backend. Run it, sign in as admin, drop in an
         .xlsx, and every sheet becomes a private table with a CRUD API, accounts,
@@ -204,42 +286,52 @@
         <div class="ctas">
           <a class="btn primary" href="#quickstart">Get started</a>
           <a class="btn ghost" href="https://demo.runnori.com" target="_blank" rel="noopener">Try the live demo</a>
-          <p class="friction">admin / demo1234 &middot; resets every hour</p>
-          <p class="friction">One binary &middot; self-hosting stays free forever</p>
-        </div>
-        <div class="swatchline">
-          <span>White-label in one click:</span>
-          <span class="swatches" role="group" aria-label="Try a brand color">
-            <button class="swatch" type="button" data-color="#18181b" style="background:#18181b" aria-pressed="true" title="Default"></button>
-            <button class="swatch" type="button" data-color="#3db83d" style="background:#3db83d" aria-pressed="false" title="Green"></button>
-            <button class="swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-pressed="false" title="Blue"></button>
-            <button class="swatch" type="button" data-color="#facc15" style="background:#facc15" aria-pressed="false" title="Amber"></button>
-          </span>
+          <p class="friction">Demo login admin / demo1234, resets every hour &middot; one binary, self-hosting free forever</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="wide showcase" id="showcase">
-    <div class="show-tabs" role="tablist" aria-label="Example workbooks">
-      <button type="button" role="tab" data-show="clinic" aria-selected="true">Clinic</button>
-      <button type="button" role="tab" data-show="factory" aria-selected="false">Factory</button>
-      <button type="button" role="tab" data-show="cafe" aria-selected="false">Coffee shop</button>
-    </div>
-    <div class="show-grid">
-      <div class="xl">
-        <div class="xl-bar"><span class="ico">X</span><span id="xl-name">clinic.xlsx</span></div>
-        <div class="xl-scroll"><table id="xl-table"></table></div>
-        <div class="xl-sheets" id="xl-sheets"></div>
+  <div class="wide stage-wrap" id="showcase">
+    <div class="stage-head">
+      <div class="stage-row">
+      <div class="show-tabs" role="tablist" aria-label="Example workbooks">
+        <button type="button" role="tab" data-show="clinic" aria-selected="true">Clinic</button>
+        <button type="button" role="tab" data-show="factory" aria-selected="false">Factory</button>
+        <button type="button" role="tab" data-show="cafe" aria-selected="false">Coffee shop</button>
       </div>
-      <div class="flow" aria-hidden="true"><b class="rt">&rarr;</b><b class="dn">&darr;</b>import</div>
-      <figure class="browser">
-        <div class="browser-bar"><i></i><i></i><i></i><span class="url" id="show-url">runnori.com/clinic</span></div>
-        <a id="show-link" href="clinic/"><img id="show-img" src="img/clinic.jpg" width="1200" height="760"
-          alt="The clinic front-desk app: today's queue in waiting, seen and done columns"></a>
-      </figure>
+      <span class="sep" aria-hidden="true"></span>
+        <div class="swatchline">
+        <span>Your brand:</span>
+        <span class="swatches" role="group" aria-label="Try a brand color">
+          <button class="swatch" type="button" data-color="#18181b" style="background:#18181b" aria-pressed="true" title="Default"></button>
+          <button class="swatch" type="button" data-color="#3db83d" style="background:#3db83d" aria-pressed="false" title="Green"></button>
+          <button class="swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-pressed="false" title="Blue"></button>
+          <button class="swatch" type="button" data-color="#facc15" style="background:#facc15" aria-pressed="false" title="Amber"></button>
+        </span>
+      </div>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"><span class="live"></span><span id="hint-text">Watch an edit travel from the table, through the API, into the app</span>
+        <button type="button" id="replay" hidden>Replay</button></p>
     </div>
-    <div class="show-cap"><span id="show-text"></span><a id="show-open" href="clinic/">Open the app &rarr;</a></div>
+    <div class="stage" id="stage">
+      <div class="panel" role="region" aria-label="The table in nori's dashboard">
+        <div class="pbar"><span class="ttl" id="tbl-name">visits</span><span class="sub2" id="tbl-from">from clinic.xlsx &middot; nori dashboard</span><span class="pill">editable</span></div>
+        <div class="grid-scroll"><table class="grid" id="grid"></table></div>
+      </div>
+      <div class="wire" id="wire1" aria-hidden="true"><i></i><span>PATCH</span></div>
+      <div class="panel api" role="region" aria-label="What the API says">
+        <div class="pbar"><span class="ttl">nori API</span><span class="sub2">the JSON your app reads</span></div>
+        <div class="req mono" id="req"></div>
+        <pre class="resp2 mono" id="resp"></pre>
+      </div>
+      <div class="wire" id="wire2" aria-hidden="true"><i></i><span>JSON</span></div>
+      <div class="panel app-frame" role="region" aria-label="The app built on the API">
+        <div class="pbar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="app-url">runnori.com/clinic</span></div>
+        <div class="app-root" id="app-root"></div>
+      </div>
+    </div>
+    <div class="show-cap"><span id="show-text"></span><a id="show-open" href="clinic/">Open the real app &rarr;</a></div>
   </div>
 
   <section id="why">
@@ -384,60 +476,322 @@ ADMIN_PASS=secret ./nori -addr :8080 -data ./data
 
 <script>
 (function(){
-  // The sheet on the left is the first rows of the workbook the app on the right runs on.
-  var SHOW={
-    clinic:{file:"clinic.xlsx",sheets:["visits","schedule","staff"],url:"runnori.com/clinic",
-      alt:"The clinic front-desk app: today's queue in waiting, seen and done columns",
-      text:"The visits sheet becomes the queue board: calling a patient is one PATCH.",
-      cols:["queue","patient","reason","nurse","status"],num:[0],
+  // The live stage: a table as nori's dashboard shows it, the API call an edit makes,
+  // and an app that renders the JSON. Validation and normalization follow nori's rules
+  // for number columns; nothing here talks to a server.
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id){return document.getElementById(id);}
+  function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function rid(seed){
+    var x=2166136261;for(var i=0;i<seed.length;i++){x^=seed.charCodeAt(i);x=Math.imul(x,16777619);}
+    var a=(x>>>0).toString(16).padStart(8,"0"),b=(Math.imul(x,2654435761)>>>0).toString(16).padStart(8,"0");
+    return a+"-"+b.slice(0,4)+"-4"+b.slice(4,7)+"-a"+a.slice(0,3)+"-"+b+a.slice(4,8);
+  }
+  var COLORS={waiting:"#b45309",seen:"#2563eb",done:"#15803d",running:"#15803d",planned:"#71717a"};
+
+  var D={
+    clinic:{file:"clinic.xlsx",table:"visits",url:"runnori.com/clinic",
+      text:"The visits table is the queue board. Calling a patient is one PATCH; the card moves when the app reads the JSON.",
+      cols:[{n:"queue",num:1},{n:"patient"},{n:"reason"},{n:"nurse"},{n:"status",opts:["waiting","seen","done"]}],
       rows:[["101","patient-001","prescription","Mali","seen"],["102","patient-002","follow-up","Kanya","waiting"],
             ["103","patient-003","follow-up","Somchai","seen"],["104","patient-004","checkup","Nok","done"],
-            ["105","patient-005","checkup","Kanya","waiting"]]},
-    factory:{file:"factory.xlsx",sheets:["work_orders","machines","downtime"],url:"runnori.com/factory",
-      alt:"The factory shop-floor app: work orders per line with progress bars",
-      text:"work_orders becomes a board per line: logging 50 pieces is {\"inc\": 50}.",
-      cols:["wo","product","line","qty_target","qty_done","status"],num:[3,4],
-      rows:[["WO-001","Shaft 12mm","Line A","1000","1000","done"],["WO-002","Gear 24T","Line A","300","300","done"],
-            ["WO-003","Bushing 30","Line A","200","40","running"],["WO-004","Shaft 12mm","Line A","800","560","running"],
-            ["WO-005","Gear 24T","Line A","200","0","planned"]]},
-    cafe:{file:"cafe.xlsx",sheets:["menu","orders","stock"],url:"runnori.com/cafe",
-      alt:"The coffee shop counter app: menu tiles and an order being built",
-      text:"The menu sheet becomes the counter: a sold-out item greys out on every till.",
-      cols:["item","category","price","available"],num:[2],
-      rows:[["Espresso","coffee","55","yes"],["Americano","coffee","60","yes"],["Latte","coffee","70","yes"],
-            ["Cappuccino","coffee","70","yes"],["Mocha","coffee","80","yes"]]}
+            ["105","patient-005","checkup","Kanya","waiting"],["106","patient-006","prescription","Anan","done"],
+            ["107","patient-007","vaccination","Pranee","waiting"],["108","patient-008","lab results","Mali","waiting"]],
+      script:[[1,4,"seen"],[4,4,"seen"],[0,4,"done"],[7,1,"Khun Somsri"],[6,4,"seen"]],
+      app:clinicApp},
+    factory:{file:"factory.xlsx",table:"work_orders",url:"runnori.com/factory",
+      text:"work_orders is the line board. Type a count and the bar fills; type a word in a number column and nori answers 400.",
+      cols:[{n:"wo"},{n:"product"},{n:"line"},{n:"qty_target",num:1},{n:"qty_done",num:1},{n:"status",opts:["planned","running","done"]}],
+      rows:[["WO-003","Bushing 30","Line A","200","40","running"],["WO-004","Shaft 12mm","Line A","800","560","running"],
+            ["WO-005","Gear 24T","Line A","200","0","planned"],["WO-009","Hinge plate","Line B","800","80","running"],
+            ["WO-010","Bracket L-40","Line B","1000","200","running"],["WO-011","Panel clip","Line B","300","0","planned"],
+            ["WO-015","Cable tie 200","Line C","200","140","running"],["WO-016","Housing cap","Line C","200","80","running"]],
+      script:[[0,4,"150"],[3,4,"lots"],[3,4,"1,040"],[3,3,"1200"],[2,5,"running"],[6,4,"200"],[6,5,"done"]],
+      app:factoryApp},
+    cafe:{file:"cafe.xlsx",table:"menu",url:"runnori.com/cafe",
+      text:"The menu table is the counter. Mark an item sold out and it greys out on every till that reads the menu.",
+      cols:[{n:"item"},{n:"category"},{n:"price",num:1},{n:"available",opts:["yes","no"]}],
+      rows:[["Espresso","coffee","55","yes"],["Latte","coffee","70","yes"],["Cappuccino","coffee","70","yes"],
+            ["Mocha","coffee","80","yes"],["Thai iced tea","tea","60","yes"],["Matcha latte","tea","85","yes"],
+            ["Croissant","bakery","65","yes"],["Banana cake","bakery","55","no"]],
+      script:[[3,3,"no"],[1,2,"75"],[7,3,"yes"],[4,0,"Thai iced tea XL"],[4,2,"75"]],
+      app:cafeApp}
   };
-  function cell(tag,text,cls){var c=document.createElement(tag);c.textContent=text;if(cls)c.className=cls;return c;}
-  function show(key){
-    var d=SHOW[key],t=document.getElementById("xl-table");
-    t.replaceChildren();
-    var head=document.createElement("thead"),hr=document.createElement("tr");
-    hr.append(cell("th",""));
-    d.cols.forEach(function(_,i){hr.append(cell("th",String.fromCharCode(65+i)));});
-    head.append(hr);
-    var body=document.createElement("tbody");
-    var r1=document.createElement("tr");r1.className="hdr";r1.append(cell("th","1"));
-    d.cols.forEach(function(c){r1.append(cell("td",c));});body.append(r1);
-    d.rows.forEach(function(r,i){
-      var tr=document.createElement("tr");tr.append(cell("th",String(i+2)));
-      r.forEach(function(v,j){tr.append(cell("td",v,d.num.indexOf(j)>=0?"num":""));});body.append(tr);
-    });
-    var more=document.createElement("tr");more.className="more";more.append(cell("th",String(d.rows.length+2)));
-    d.cols.forEach(function(_,j){more.append(cell("td",j?"":"…"));});body.append(more);
-    t.append(head,body);
-    var sh=document.getElementById("xl-sheets");sh.replaceChildren();
-    d.sheets.forEach(function(n,i){sh.append(cell("span",n,i?"":"on"));});
-    document.getElementById("xl-name").textContent=d.file;
-    document.getElementById("show-url").textContent=d.url;
-    var img=document.getElementById("show-img");img.src="img/"+key+".jpg";img.alt=d.alt;
-    document.getElementById("show-link").href=key+"/";
-    document.getElementById("show-open").href=key+"/";
-    document.getElementById("show-text").textContent=d.text;
-    document.querySelectorAll(".show-tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.show===key);});
+  Object.keys(D).forEach(function(k){
+    var d=D[k];
+    d.init=d.rows.map(function(r){return r.slice();});
+    d.ids=d.rows.map(function(r,i){return rid(k+i);});
+  });
+
+  var key="clinic",cur=D.clinic,userTook=false,token=0,timers=[];
+  function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t;}
+  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+
+  // ---- nori's rules for a number cell: "1,040" -> "1040", "lots" -> 400 ----
+  function normalize(col,raw){
+    var v=String(raw).trim();
+    if(!col.num||v==="")return {ok:true,v:v};
+    var t=v.replace(/,/g,"").replace(/\s+/g,"");
+    if(/^0\d/.test(t))return {ok:false,err:'column "'+col.n+'": "'+v+'" looks like a code (leading zero), not a number'};
+    if(!/^-?\d+(\.\d+)?$/.test(t))return {ok:false,err:'column "'+col.n+'": "'+v+'" is not a number'};
+    return {ok:true,v:String(Number(t))};
   }
-  document.querySelectorAll(".show-tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.show);});});
-  ["factory","cafe"].forEach(function(k){var i=new Image();i.src="img/"+k+".jpg";});
-  show("clinic");
+  function rowObj(i){
+    var o={id:cur.ids[i]};cur.cols.forEach(function(c,j){o[c.n]=cur.rows[i][j];});
+    var out={};Object.keys(o).sort().forEach(function(k){out[k]=o[k];});return out;
+  }
+
+  // ---- JSON with colors, built from escaped text ----
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function paintJSON(obj,isErr){
+    var src=esc(JSON.stringify(obj,null,2));
+    $("resp").innerHTML=src.replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(-?\d+(?:\.\d+)?)\b/g,function(m,str,colon,num){
+      if(str)return colon?'<span class="k">'+str+'</span>'+colon:'<span class="'+(isErr?"e":"s")+'">'+str+'</span>';
+      return '<span class="n">'+num+'</span>';
+    });
+  }
+  function showReq(method,path,body,status,ms){
+    var r=$("req");r.replaceChildren();
+    r.append(h("span","m "+method,method),document.createTextNode(path));
+    if(body)r.append(h("span","reqbody",JSON.stringify(body)));
+    if(status){
+      var st=h("span","st "+(status<400?"s2":"s4"),status+(status<400?" OK":" Bad Request"));
+      st.append(h("span","ms",ms+" ms"));r.append(document.createElement("br"),st);
+    }
+  }
+  function showList(){
+    showReq("GET","/api/tables/"+cur.table+"/rows?limit=2",null,200,3);
+    paintJSON({columns:cur.cols.map(function(c){return c.n;}),rows:[rowObj(0),rowObj(1)],total:cur.rows.length,limit:2,offset:0});
+  }
+
+  // ---- the table ----
+  function cellEl(i){return $("grid").querySelector('[data-r="'+i[0]+'"][data-c="'+i[1]+'"]');}
+  function drawGrid(){
+    var t=$("grid");t.replaceChildren();
+    var hr=h("tr");hr.append(h("th",""));cur.cols.forEach(function(c){hr.append(h("th",null,c.n));});
+    var th=h("thead");th.append(hr);
+    var tb=h("tbody");
+    var size=cur.cols.map(function(c,j){
+      return cur.rows.reduce(function(m,r){return Math.max(m,String(r[j]).length);},c.n.length)+(c.num?2:1);
+    });
+    cur.rows.forEach(function(r,i){
+      var tr=h("tr");tr.append(h("th",null,String(i+1)));
+      cur.cols.forEach(function(c,j){
+        var td=h("td"),el;
+        if(c.opts){
+          el=h("button","cell",r[j]);el.type="button";
+          el.setAttribute("aria-label",c.n+" of row "+(i+1)+": "+r[j]+", click to change");
+          el.addEventListener("click",function(e){
+            if(e.isTrusted)takeOver();
+            var o=c.opts,next=o[(o.indexOf(cur.rows[i][j])+1)%o.length];
+            el.textContent=next;commit(i,j,next);
+          });
+        }else{
+          el=h("input","cell"+(c.num?" n":""));el.value=r[j];el.spellcheck=false;el.style.width=(size[j]+1.2)+"ch";
+          el.setAttribute("aria-label",c.n+" of row "+(i+1));
+          var deb;
+          el.addEventListener("input",function(e){if(e.isTrusted)takeOver();clearTimeout(deb);deb=setTimeout(function(){commit(i,j,el.value);},550);});
+          el.addEventListener("keydown",function(e){if(e.key==="Enter"){clearTimeout(deb);commit(i,j,el.value);el.blur();}});
+          el.addEventListener("blur",function(){clearTimeout(deb);commit(i,j,el.value);});
+        }
+        el.dataset.r=i;el.dataset.c=j;
+        td.append(el);tr.append(td);
+      });
+      tb.append(tr);
+    });
+    t.append(th,tb);
+  }
+
+  // ---- one edit: table -> PATCH -> JSON -> app ----
+  var lastErr={};
+  function pulse(w,err){
+    var el=$(w);if(reduce)return;
+    el.classList.remove("go","err");void el.offsetWidth;el.classList.add("go");if(err)el.classList.add("err");
+  }
+  function hot(sel){var p=document.querySelector(sel);p.classList.add("hot");setTimeout(function(){p.classList.remove("hot");},700);}
+  function commit(i,j,raw){
+    var col=cur.cols[j],k=i+":"+j,cell=cellEl([i,j]);
+    var res=normalize(col,raw);
+    if(res.ok&&res.v===cur.rows[i][j]&&!lastErr[k])return;
+    var body={};body[col.n]=raw;
+    var path="/api/tables/"+cur.table+"/rows/"+cur.ids[i].slice(0,8)+"\u2026";
+    var gap=reduce?0:320;
+    pulse("wire1",!res.ok);
+    setTimeout(function(){
+      hot(".api");
+      if(!res.ok){
+        lastErr[k]=1;
+        cell.classList.add("bad");
+        showReq("PATCH",path,body,400,2);
+        paintJSON({error:res.err},true);
+        return;
+      }
+      delete lastErr[k];
+      cell.classList.remove("bad");
+      cur.rows[i][j]=res.v;
+      if(cell.tagName==="INPUT"&&document.activeElement!==cell)cell.value=res.v;
+      cell.classList.remove("ok");void cell.offsetWidth;cell.classList.add("ok");
+      showReq("PATCH",path,body,200,3+Math.floor(Math.random()*4));
+      paintJSON(rowObj(i));
+      pulse("wire2");
+      setTimeout(function(){hot(".app-frame");drawApp(cur.ids[i]);},gap);
+    },gap);
+  }
+
+  // ---- the app: rendered from the rows, cards keyed so moves animate ----
+  function drawApp(hit){
+    var root=$("app-root"),before={};
+    if(!reduce)root.querySelectorAll("[data-k]").forEach(function(e){before[e.dataset.k]=e.getBoundingClientRect();});
+    root.replaceChildren(cur.app(cur.rows.map(function(r,i){var o={id:cur.ids[i]};cur.cols.forEach(function(c,j){o[c.n]=r[j];});return o;})));
+    root.querySelectorAll("[data-k]").forEach(function(e){
+      if(hit&&e.dataset.k===hit)e.classList.add("hit");
+      if(reduce||!e.animate)return;
+      var b=before[e.dataset.k];
+      if(!b){e.animate([{opacity:0,transform:"scale(.94)"},{opacity:1,transform:"none"}],{duration:320,easing:"ease-out"});return;}
+      var a=e.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;
+      if(Math.abs(dx)>1||Math.abs(dy)>1)e.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:560,easing:"cubic-bezier(.2,.8,.2,1)"});
+    });
+  }
+  function appHead(title,tag,btn){
+    var a=h("div","ah");a.append(h("b",null,title),h("span","tag",tag));if(btn)a.append(h("span","btnp",btn));return a;
+  }
+  function clinicApp(rows){
+    var f=document.createDocumentFragment();
+    f.append(appHead("Clinic front desk","built on nori","Call next"));
+    var g=h("div","cols3");
+    ["waiting","seen","done"].forEach(function(st){
+      var list=rows.filter(function(r){return r.status===st;}).sort(function(a,b){return a.queue-b.queue;});
+      var lane=h("div","lane2"),hd=h("h4"),dot=h("span","dot2");dot.style.background=COLORS[st];
+      hd.append(dot,document.createTextNode(st+" "),h("small",null,String(list.length)));lane.append(hd);
+      list.forEach(function(r){
+        var c=h("div","crd");c.dataset.k=r.id;
+        c.append(h("span","big",r.queue),h("span","t",r.patient),h("span","m2",r.reason+" \u00b7 "+r.nurse));
+        lane.append(c);
+      });
+      g.append(lane);
+    });
+    f.append(g);return f;
+  }
+  function factoryApp(rows){
+    var f=document.createDocumentFragment();
+    var made=rows.reduce(function(s,r){return s+(Number(r.qty_done)||0);},0);
+    var left=rows.filter(function(r){return r.status!=="done";}).reduce(function(s,r){return s+Math.max(0,(Number(r.qty_target)||0)-(Number(r.qty_done)||0));},0);
+    f.append(appHead("Shop floor","built on nori"));
+    var kp=h("div","kp");
+    [[rows.filter(function(r){return r.status==="running";}).length,"running"],[made.toLocaleString("en-US"),"pieces made"],[left.toLocaleString("en-US"),"still to make"]]
+      .forEach(function(x){var d=h("div");d.append(h("b",null,String(x[0])),h("span",null,x[1]));kp.append(d);});
+    f.append(kp);
+    var lines=[];rows.forEach(function(r){if(lines.indexOf(r.line)<0)lines.push(r.line);});lines.sort();
+    var g=h("div","cols3");
+    lines.slice(0,3).forEach(function(ln){
+      var lane=h("div","lane2"),hd=h("h4",null,ln);lane.append(hd);
+      rows.filter(function(r){return r.line===ln;}).sort(function(a,b){return ({running:0,planned:1,done:2})[a.status]-({running:0,planned:1,done:2})[b.status];})
+        .forEach(function(r){
+          var t=Number(r.qty_target)||0,d=Number(r.qty_done)||0,p=t?Math.min(100,Math.round(d/t*100)):0;
+          var c=h("div","crd");c.dataset.k=r.id;
+          var m=h("div","meter2"),bar=h("i");bar.style.width=p+"%";m.append(bar);
+          var chip=h("span","chip2",r.status);chip.style.color=COLORS[r.status]||"#71717a";
+          c.append(h("span","t",r.product),h("span","m2",r.wo+" \u00b7 "+d.toLocaleString("en-US")+" / "+t.toLocaleString("en-US")),m,chip);
+          lane.append(c);
+        });
+      g.append(lane);
+    });
+    f.append(g);return f;
+  }
+  function cafeApp(rows){
+    var f=document.createDocumentFragment();
+    var open=rows.filter(function(r){return r.available==="yes";}).length;
+    f.append(appHead("Coffee counter","built on nori",open+" on the menu"));
+    var cats=[];rows.forEach(function(r){if(cats.indexOf(r.category)<0)cats.push(r.category);});
+    cats.forEach(function(c){
+      f.append(h("div","catl",c));
+      var g=h("div","tiles2");
+      rows.filter(function(r){return r.category===c;}).forEach(function(r){
+        var out=r.available!=="yes",t=h("div","tl"+(out?" out":""));t.dataset.k=r.id;
+        t.append(h("b",null,r.item),h("span",null,out?"sold out":"\u0e3f"+r.price));g.append(t);
+      });
+      f.append(g);
+    });
+    return f;
+  }
+
+  // ---- autoplay until the visitor takes over ----
+  function hint(text,yours){
+    $("hint-text").textContent=text;$("hint").classList.toggle("yours",!!yours);
+    $("replay").hidden=!yours;
+  }
+  function takeOver(){
+    if(userTook)return;userTook=true;token++;clearTimers();
+    document.querySelectorAll(".cell.auto").forEach(function(e){e.classList.remove("auto");});
+    hint("Your turn: every cell is live. Try a word in a number column.",true);
+  }
+  // scroll the table (never the page) so the cell being edited is in view
+  function reveal(el){
+    var sc=el.closest(".grid-scroll");if(!sc)return;
+    var a=sc.getBoundingClientRect(),b=el.getBoundingClientRect(),dx=0;
+    if(b.right>a.right-4)dx=b.right-a.right+16;else if(b.left<a.left+32)dx=b.left-a.left-40;
+    if(dx)sc.scrollBy({left:dx,behavior:reduce?"auto":"smooth"});
+  }
+  function play(){
+    var my=++token;clearTimers();
+    if(userTook)return;
+    hint("Watch an edit travel from the table, through the API, into the app");
+    var steps=cur.script.slice(),t=reduce?600:1100;
+    steps.forEach(function(s){
+      var r=s[0],c=s[1],v=s[2];
+      later(function(){
+        if(my!==token)return;
+        var el=cellEl([r,c]);if(!el)return;
+        el.classList.add("auto");
+        reveal(el);
+        if(cur.cols[c].opts){
+          later(function(){if(my!==token)return;el.textContent=v;commit(r,c,v);},450);
+          later(function(){el.classList.remove("auto");},1300);
+        }else{
+          el.value="";
+          var chars=v.split("");
+          chars.forEach(function(ch,n){later(function(){if(my===token)el.value+=ch;},300+n*(reduce?0:55));});
+          later(function(){if(my!==token)return;commit(r,c,v);},400+chars.length*(reduce?0:55));
+          later(function(){el.classList.remove("auto");},1200+chars.length*55);
+        }
+      },t);
+      t+=(cur.cols[c].opts?2300:2600+v.length*55);
+    });
+    later(function(){if(my===token){userTook=true;hint("Your turn: every cell is live. Try a word in a number column.",true);}},t);
+  }
+  function reset(k){
+    D[k].rows=D[k].init.map(function(r){return r.slice();});lastErr={};
+  }
+  function select(k){
+    key=k;cur=D[k];
+    $("tbl-name").textContent=cur.table;
+    $("tbl-from").textContent="from "+cur.file+" \u00b7 nori dashboard";
+    $("app-url").textContent=cur.url;
+    $("show-text").textContent=cur.text;
+    $("show-open").href=k+"/";
+    document.querySelectorAll(".show-tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.show===k));});
+    lastErr={};
+    drawGrid();showList();drawApp();
+  }
+  document.querySelectorAll(".show-tabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.dataset.show;if(k===key)return;
+      token++;clearTimers();
+      if(!started[k]){started[k]=1;userTook=false;reset(k);select(k);play();}
+      else{select(k);hint("Your turn: every cell is live. Try a word in a number column.",true);}
+    });
+  });
+  $("replay").addEventListener("click",function(){userTook=false;reset(key);select(key);play();});
+  $("stage").addEventListener("pointerdown",function(e){if(e.isTrusted&&e.target.closest(".grid"))takeOver();});
+
+  var started={clinic:1};
+  select("clinic");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      if(es.some(function(e){return e.isIntersecting;})){io.disconnect();later(play,400);}
+    },{threshold:0.35});
+    io.observe($("stage"));
+  }else play();
 })();
 function hexToHsl(hex){
   var v=parseInt(hex.slice(1),16),r=((v>>16)&255)/255,g=((v>>8)&255)/255,b=(v&255)/255;
