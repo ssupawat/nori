@@ -1,36 +1,32 @@
 #!/bin/sh
-# Restore the demo app to its seeded state. Run hourly by
+# Restore the demo app to its seeded state. Run by
 # .github/workflows/demo-reset.yml (FLY_API_TOKEN in the environment),
 # or by hand: FLY=~/.fly/bin/fly ./demo/reset.sh
+#
+# The reset happens inside the demo's own machine. We never destroy that
+# machine first: when the host that holds the volume is full, Fly can't
+# create a new machine there, and the demo would stay down until someone
+# fixed it by hand.
 set -eu
 
 APP=${APP:-nori-demo}
-REGION=${REGION:-sin}
 FLY=${FLY:-flyctl}
 
-IMAGE=$($FLY releases -a "$APP" -j | jq -r '.[0].ImageRef')
-VOLID=$($FLY volumes list -a "$APP" -j | jq -r '.[0].id')
-
 MID=$($FLY machines list -a "$APP" -j | jq -r '.[0].id // empty')
-if [ -n "$MID" ]; then
-  $FLY machine stop "$MID" -a "$APP" || true
-  $FLY machine destroy "$MID" -a "$APP" --force
+if [ -z "$MID" ]; then
+  echo "$APP has no machine. Bring it back first: $FLY deploy -a $APP -c demo/fly.toml" >&2
+  exit 1
 fi
 
-$FLY machines run "$IMAGE" -a "$APP" --region "$REGION" -v "$VOLID:/data" \
-  --entrypoint /bin/sh -- -c "rm -rf /data/nori && cp -a /data/.seed/nori /data/nori && echo RESET"
+IMAGE=$($FLY releases -a "$APP" -j | jq -r '.[0].ImageRef')
 
-# wait for the one-off to finish (it exits after echoing RESET)
-i=0
-while [ $i -lt 18 ]; do
-  STATE=$($FLY machines list -a "$APP" -j | jq -r '.[0].state')
-  [ "$STATE" = "stopped" ] && break
-  sleep 5
-  i=$((i + 1))
-done
+# 1. Start the same machine with a command that copies the seed back,
+#    then runs nori as usual.
+$FLY machine update "$MID" -a "$APP" --yes \
+  --entrypoint /bin/sh \
+  --command "-c 'rm -rf /data/nori && cp -a /data/.seed/nori /data/nori && exec /app/nori -data /data/nori -backup-dir /data/backups -backup-every 1h'"
 
-ONEOFF=$($FLY machines list -a "$APP" -j | jq -r '.[0].id')
-$FLY machine destroy "$ONEOFF" -a "$APP" --force
-
+# 2. Put the normal start command back. This updates the same machine,
+#    so it stays on the same host and volume.
 $FLY deploy -a "$APP" --image "$IMAGE" -c demo/fly.toml >/dev/null
 echo "demo reset"
