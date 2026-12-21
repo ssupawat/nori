@@ -52,6 +52,7 @@
   .dock{position:fixed;left:50%;bottom:18px;z-index:20;transform:translate(-50%,170%);transition:transform .35s ease}
   .dock.show{transform:translate(-50%,0)}
   .dock .btn{box-shadow:0 14px 34px -12px rgba(0,0,0,.45)}
+  @media (max-width:700px){.dock{display:none}}
 
   /* sections */
   section{padding:clamp(40px,6vw,64px) 0;border-top:1px solid var(--line)}
