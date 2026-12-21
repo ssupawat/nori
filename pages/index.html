@@ -235,7 +235,10 @@
   .tl span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
   .tl.out{background:#f4f4f5;opacity:.55}
   .tl.out span{color:#dc2626}
-  .show-cap{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+  .show-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+  .ideas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;min-height:30px}
+  .ideas span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--paper);color:var(--ink)}
+  .ideas .lbl{border:0;background:none;padding:0 4px 0 0;color:var(--muted)}
   .show-cap a{color:var(--ink);font-weight:600}
   @media (max-width:1100px){
     .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -307,6 +310,7 @@
       </div>
     </div>
       <div class="show-cap">
+        <p class="ideas" id="ideas" aria-live="polite"></p>
         <a href="https://demo.runnori.com" target="_blank" rel="noopener">Try it on the live demo &rarr;</a>
       </div>
     </div>
@@ -440,7 +444,7 @@
   // Every example is data: a sheet, the edits autoplay makes, and which
   // ready-made app (board, tiles) draws it. Adding one costs nothing else.
   var D={
-    clinic:{name:"Clinic",file:"clinic.xlsx",table:"visits",url:"your-clinic.example",
+    clinic:{ideas:["Patient check-in", "LINE reminders", "Medicine stock", "Staff rota"],name:"Clinic",file:"clinic.xlsx",table:"visits",url:"your-clinic.example",
       tables:"visits, schedule, staff",text:"Calling a patient is one PATCH.",
       cols:[{n:"queue",num:1},{n:"patient"},{n:"reason"},{n:"nurse"},{n:"status",opts:["waiting","seen","done"]}],
       rows:[["101","patient-001","prescription","Mali","seen"],["102","patient-002","follow-up","Kanya","waiting"],
@@ -450,7 +454,7 @@
       script:[[1,4,"seen"],[4,4,"seen"],[0,4,"done"],[7,1,"Khun Somsri"],[6,4,"seen"]],
       app:boardApp({title:"Clinic front desk",btn:"Call next",by:"status",big:"queue",t:"patient",
         meta:function(r){return r.reason+" \u00b7 "+r.nurse;}})},
-    factory:{name:"Factory",file:"factory.xlsx",table:"work_orders",url:"your-factory.example",
+    factory:{ideas:["Downtime log", "QC checklist on a tablet", "Daily output report", "Material stock"],name:"Factory",file:"factory.xlsx",table:"work_orders",url:"your-factory.example",
       tables:"work_orders, machines, downtime",text:"A word in a number column gets a 400.",
       cols:[{n:"wo"},{n:"product"},{n:"line"},{n:"qty_target",num:1},{n:"qty_done",num:1},{n:"status",opts:["planned","running","done"]}],
       rows:[["WO-003","Bushing 30","Line A","200","40","running"],["WO-004","Shaft 12mm","Line A","800","560","running"],
@@ -459,7 +463,7 @@
             ["WO-015","Cable tie 200","Line C","200","140","running"],["WO-016","Housing cap","Line C","200","80","running"]],
       script:[[0,4,"150"],[3,4,"lots"],[3,4,"1,040"],[3,3,"1200"],[2,5,"running"],[6,4,"200"],[6,5,"done"]],
       app:factoryApp},
-    cafe:{name:"Coffee shop",file:"cafe.xlsx",table:"menu",url:"your-cafe.example",
+    cafe:{ideas:["Barista order screen", "Reorder list", "Daily sales", "Loyalty stamps"],name:"Coffee shop",file:"cafe.xlsx",table:"menu",url:"your-cafe.example",
       tables:"menu, orders, stock",text:"Sold out on one till, greyed out on every till.",
       cols:[{n:"item"},{n:"category"},{n:"price",num:1},{n:"available",opts:["yes","no"]}],
       rows:[["Espresso","coffee","55","yes"],["Latte","coffee","70","yes"],["Cappuccino","coffee","70","yes"],
@@ -470,7 +474,7 @@
         btn:function(rows){return rows.filter(function(r){return r.available==="yes";}).length+" on the menu";},
         out:function(r){return r.available!=="yes";},
         sub:function(r){return r.available==="yes"?"\u0e3f"+r.price:"sold out";}})},
-    salon:{name:"Salon",file:"salon.xlsx",table:"bookings",url:"your-salon.example",
+    salon:{ideas:["Online booking page", "Stylist commission", "Product stock", "Client history"],name:"Salon",file:"salon.xlsx",table:"bookings",url:"your-salon.example",
       tables:"bookings, services, stylists",text:"A booking changes lanes the moment the sheet does.",
       cols:[{n:"time"},{n:"client"},{n:"service"},{n:"stylist"},{n:"status",opts:["booked","in chair","done"]}],
       rows:[["10:00","Ploy","haircut","Nim","done"],["10:30","Mint","color","Joy","in chair"],
@@ -480,7 +484,7 @@
       script:[[1,4,"done"],[3,4,"in chair"],[4,3,"Joy"],[5,4,"in chair"]],
       app:boardApp({title:"Today's chairs",btn:"New booking",by:"status",big:"time",t:"client",
         meta:function(r){return r.service+" \u00b7 "+r.stylist;}})},
-    repair:{name:"Repair shop",file:"repair.xlsx",table:"jobs",url:"your-repair.example",
+    repair:{ideas:["Status page for customers", "Parts stock", "Warranty lookup", "Tech workload"],name:"Repair shop",file:"repair.xlsx",table:"jobs",url:"your-repair.example",
       tables:"jobs, parts, customers",text:"The counter knows a phone is ready before the customer calls.",
       cols:[{n:"ticket"},{n:"device"},{n:"problem"},{n:"tech"},{n:"status",opts:["received","repairing","ready"]}],
       rows:[["R-201","iPhone 13","screen","Ton","ready"],["R-202","Galaxy A54","battery","Ton","repairing"],
@@ -490,7 +494,7 @@
       script:[[1,4,"ready"],[3,4,"repairing"],[5,3,"Ton"],[4,4,"repairing"]],
       app:boardApp({title:"Repair counter",btn:"New ticket",by:"status",big:"ticket",t:"device",
         meta:function(r){return r.problem+" \u00b7 "+r.tech;}})},
-    rooms:{name:"Rentals",file:"rooms.xlsx",table:"rooms",url:"your-rooms.example",
+    rooms:{ideas:["Rent due list", "Meter readings", "Repair requests", "Contracts"],name:"Rentals",file:"rooms.xlsx",table:"rooms",url:"your-rooms.example",
       tables:"rooms, tenants, payments",text:"Mark a room vacant and it is on the listing page.",
       cols:[{n:"room"},{n:"floor"},{n:"tenant"},{n:"rent",num:1},{n:"status",opts:["occupied","vacant"]}],
       rows:[["201","floor 2","Nok","4500","occupied"],["202","floor 2","","4500","vacant"],
@@ -502,7 +506,7 @@
         btn:function(rows){return rows.filter(function(r){return r.status==="vacant";}).length+" free";},
         out:function(){return false;},free:function(r){return r.status==="vacant";},
         sub:function(r){return r.status==="vacant"?"\u0e3f"+Number(r.rent).toLocaleString("en-US")+"/mo":r.tenant||"taken";}})},
-    queue:{name:"Queue screen",file:"queue.xlsx",table:"tickets",url:"tv.your-branch.example",
+    queue:{ideas:["Ticket kiosk", "Call-next button for staff", "Wait time stats", "LINE alert when it's your turn"],name:"Queue screen",file:"queue.xlsx",table:"tickets",url:"tv.your-branch.example",
       tables:"tickets, counters",text:"Staff call the next number; every screen shows it.",
       cols:[{n:"number"},{n:"counter",num:1},{n:"service"},{n:"status",opts:["waiting","serving","done"]}],
       rows:[["A101","1","deposit","done"],["A102","2","deposit","serving"],["A103","1","loan","serving"],
@@ -511,7 +515,7 @@
       script:[[2,3,"done"],[4,1,"1"],[4,3,"serving"],[1,3,"done"],[5,1,"2"],[5,3,"serving"]],
       app:screenApp({by:"status",now:"serving",next:"waiting",big:"number",
         sub:function(r){return "Counter "+r.counter;}})},
-    shop:{name:"Online shop",file:"orders.xlsx",table:"orders",url:"your-shop.example",
+    shop:{ideas:["Packing list", "Stock count", "Shipping labels", "Repeat customers"],name:"Online shop",file:"orders.xlsx",table:"orders",url:"your-shop.example",
       tables:"orders, products, customers",text:"Packed on one phone, shipped on every phone.",
       cols:[{n:"order"},{n:"customer"},{n:"items",num:1},{n:"total",num:1},{n:"status",opts:["packing","shipped","delivered"]}],
       rows:[["#1041","Nam","2","590","delivered"],["#1042","Jib","1","290","shipped"],
@@ -803,6 +807,8 @@
         bar.scrollTo({left:Math.max(0,x),behavior:reduce?"auto":"smooth"});}
     });
     $("show-desc").textContent="Tables: "+cur.tables+". "+cur.text;
+    var ideas=$("ideas");ideas.replaceChildren(h("span","lbl","Same sheet, more tools:"));
+    cur.ideas.forEach(function(x){ideas.append(h("span",null,x));});
     lastErr={};
     drawGrid();showList();drawApp();
   }
