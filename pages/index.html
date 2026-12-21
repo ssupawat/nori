@@ -208,6 +208,42 @@
   .crd .m2{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .crd.hit,.tl.hit{animation:hit 1.4s ease-out}
   @keyframes hit{0%{box-shadow:0 0 0 3px #facc15;background:#fefce8}100%{box-shadow:0 0 0 0 transparent}}
+  .bk.hit,.trk.hit,.win.hit,.bub.hit{animation:hit 1.4s ease-out}
+  /* salon: the day, one column per stylist */
+  .cal{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));grid-template-rows:20px repeat(12,21px);column-gap:6px}
+  .cal .hd{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;align-self:center;font-weight:600}
+  .cal .tm{font-family:var(--mono);font-size:10px;color:var(--soft);border-top:1px solid #e4e4e7;grid-column:1/-1;z-index:0}
+  .cal .bk{z-index:1;border-radius:7px;margin:2px 0;padding:2px 7px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+    background:#fff7ed;border:1px solid #fed7aa;border-left:3px solid #b45309;font-size:10.5px;color:var(--muted);line-height:1.25}
+  .cal .bk b,.cal .bk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal .bk b{font-size:11.5px;color:var(--ink)}
+  .cal .bk.chair{background:#eff6ff;border-color:#bfdbfe;border-left-color:#2563eb}
+  .cal .bk.done{background:#f4f4f5;border-color:#e4e4e7;border-left-color:#a1a1aa}.cal .bk.done b{color:var(--soft);text-decoration:line-through}
+  /* repair: the page customers check instead of calling */
+  .trk{display:flex;align-items:center;gap:10px;padding:6px 9px;border:1px solid #e4e4e7;border-radius:8px;background:#fff;margin-bottom:5px}
+  .trk .who{flex:1;min-width:0}.trk .who b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trk .who span{font-size:10.5px;color:var(--muted)}
+  .step{display:flex;align-items:center}.step i{width:9px;height:9px;border-radius:50%;background:#e4e4e7}.step u{width:14px;height:2px;background:#e4e4e7}
+  .step .on{background:#2563eb}
+  .trk .st{font-size:10.5px;width:64px;text-align:right;color:var(--muted)}
+  .trk.ready{border-color:#86efac;background:#f0fdf4}.trk.ready .step .on{background:#15803d}.trk.ready .st{color:#15803d;font-weight:600}
+  /* rentals: the building, a window per room */
+  .bld{max-width:290px;margin:4px auto 0}
+  .bld .roof{height:14px;background:#a8a29e;border-radius:8px 8px 0 0;margin:0 -10px}
+  .bld .wall{background:#f5f5f4;border:1px solid #d6d3d1;border-top:0;padding:10px;display:grid;gap:10px}
+  .bld .fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .win{height:62px;border:2px solid #a8a29e;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;font-size:10.5px;line-height:1.25;background:#fef3c7;color:#92400e;overflow:hidden}
+  .win b{font-family:var(--mono);font-size:11px;color:#78350f}
+  .win.free{background:#1c1917;border-color:#57534e;color:#4ade80}.win.free b{color:#e7e5e4}
+  .bld .base{display:flex;justify-content:center;background:#f5f5f4;border:1px solid #d6d3d1;border-top:0}
+  .bld .door{width:30px;height:30px;background:#78716c;border-radius:4px 4px 0 0;margin-top:6px}
+  /* online shop: what the customer receives */
+  .msgs{display:flex;flex-direction:column;gap:6px}
+  .bub{align-self:flex-start;max-width:90%;background:#f4f4f5;border-radius:12px 12px 12px 4px;padding:6px 10px;font-size:12px;line-height:1.35}
+  .bub small{display:block;font-size:10px;color:var(--muted);margin-bottom:1px}
+  .bub.dl{background:#dcfce7}
+  .pk{font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
   /* a screen on the wall: dark, big, read from across the room */
   .app-root:has(.tv){padding:0}.app-root:has(.tv)::after{display:none}
   .tv{background:#0b0b0d;color:#fafafa;height:100%;min-height:300px;padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -229,7 +265,6 @@
   .kp span{font-size:10.5px;color:var(--muted)}
   .tiles2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
   .catl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 2px}
-  .tl.free{border-color:#86efac;background:#f0fdf4}
   .tl{border:1px solid #e4e4e7;border-radius:8px;padding:7px 8px;background:#fff;display:grid;gap:1px}
   .tl b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tl span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
@@ -437,8 +472,8 @@
   }
   var COLORS={waiting:"#b45309",seen:"#2563eb",done:"#15803d",running:"#15803d",planned:"#71717a"};
 
-  // Every example is data: a sheet, the edits autoplay makes, and which
-  // ready-made app (board, tiles) draws it. Adding one costs nothing else.
+  // Every example is a sheet, the edits autoplay makes, and the app that
+  // draws it: each business gets an app shaped like its own work.
   var D={
     clinic:{name:"Clinic",file:"clinic.xlsx",table:"visits",url:"your-clinic.example",
       tables:"visits, schedule, staff",text:"Calling a patient is one PATCH.",
@@ -471,37 +506,32 @@
         out:function(r){return r.available!=="yes";},
         sub:function(r){return r.available==="yes"?"\u0e3f"+r.price:"sold out";}})},
     salon:{name:"Salon",file:"salon.xlsx",table:"bookings",url:"your-salon.example",
-      tables:"bookings, services, stylists",text:"A booking changes lanes the moment the sheet does.",
+      tables:"bookings, services, stylists",text:"Hand a booking to another stylist; the day view follows.",
       cols:[{n:"time"},{n:"client"},{n:"service"},{n:"stylist"},{n:"status",opts:["booked","in chair","done"]}],
       rows:[["10:00","Ploy","haircut","Nim","done"],["10:30","Mint","color","Joy","in chair"],
             ["11:00","Fah","haircut","Nim","in chair"],["11:30","Beam","treatment","Joy","booked"],
             ["13:00","Praew","haircut","Nim","booked"],["13:30","Kwan","nails","Ann","booked"],
             ["14:00","June","color","Joy","booked"],["15:00","Bow","nails","Ann","booked"]],
       script:[[1,4,"done"],[3,4,"in chair"],[4,3,"Joy"],[5,4,"in chair"]],
-      app:boardApp({title:"Today's chairs",btn:"New booking",by:"status",big:"time",t:"client",
-        meta:function(r){return r.service+" \u00b7 "+r.stylist;}})},
+      app:salonApp},
     repair:{name:"Repair shop",file:"repair.xlsx",table:"jobs",url:"your-repair.example",
-      tables:"jobs, parts, customers",text:"The counter knows a phone is ready before the customer calls.",
+      tables:"jobs, parts, customers",text:"Customers check their repair without calling the shop.",
       cols:[{n:"ticket"},{n:"device"},{n:"problem"},{n:"tech"},{n:"status",opts:["received","repairing","ready"]}],
       rows:[["R-201","iPhone 13","screen","Ton","ready"],["R-202","Galaxy A54","battery","Ton","repairing"],
             ["R-203","iPad 9","charging port","Bank","repairing"],["R-204","Redmi Note 12","screen","Bank","received"],
             ["R-205","iPhone 11","battery","Ton","received"],["R-206","OPPO A78","speaker","Bank","received"],
             ["R-207","MacBook Air","keyboard","Ton","repairing"],["R-208","Vivo Y36","screen","Bank","ready"]],
       script:[[1,4,"ready"],[3,4,"repairing"],[5,3,"Ton"],[4,4,"repairing"]],
-      app:boardApp({title:"Repair counter",btn:"New ticket",by:"status",big:"ticket",t:"device",
-        meta:function(r){return r.problem+" \u00b7 "+r.tech;}})},
+      app:repairApp},
     rooms:{name:"Rentals",file:"rooms.xlsx",table:"rooms",url:"your-rooms.example",
-      tables:"rooms, tenants, payments",text:"Mark a room vacant and it is on the listing page.",
+      tables:"rooms, tenants, payments",text:"Mark a room vacant and its window says for rent.",
       cols:[{n:"room"},{n:"floor"},{n:"tenant"},{n:"rent",num:1},{n:"status",opts:["occupied","vacant"]}],
       rows:[["201","floor 2","Nok","4500","occupied"],["202","floor 2","","4500","vacant"],
             ["203","floor 2","Arm","4800","occupied"],["204","floor 2","Tee","4800","occupied"],
             ["301","floor 3","Ice","5200","occupied"],["302","floor 3","","5200","vacant"],
             ["303","floor 3","May","5500","occupied"],["304","floor 3","Pop","5500","occupied"]],
       script:[[1,4,"occupied"],[1,2,"Kim"],[6,4,"vacant"],[6,2,""],[5,3,"5,000"]],
-      app:tilesApp({title:"Rooms for rent",group:"floor",name:"room",
-        btn:function(rows){return rows.filter(function(r){return r.status==="vacant";}).length+" free";},
-        out:function(){return false;},free:function(r){return r.status==="vacant";},
-        sub:function(r){return r.status==="vacant"?"\u0e3f"+Number(r.rent).toLocaleString("en-US")+"/mo":r.tenant||"taken";}})},
+      app:roomsApp},
     queue:{name:"Queue screen",file:"queue.xlsx",table:"tickets",url:"tv.your-branch.example",
       tables:"tickets, counters",text:"Staff call the next number; every screen shows it.",
       cols:[{n:"number"},{n:"counter",num:1},{n:"service"},{n:"status",opts:["waiting","serving","done"]}],
@@ -512,15 +542,14 @@
       app:screenApp({by:"status",now:"serving",next:"waiting",big:"number",
         sub:function(r){return "Counter "+r.counter;}})},
     shop:{name:"Online shop",file:"orders.xlsx",table:"orders",url:"your-shop.example",
-      tables:"orders, products, customers",text:"Packed on one phone, shipped on every phone.",
+      tables:"orders, products, customers",text:"Mark an order shipped; the customer hears about it.",
       cols:[{n:"order"},{n:"customer"},{n:"items",num:1},{n:"total",num:1},{n:"status",opts:["packing","shipped","delivered"]}],
       rows:[["#1041","Nam","2","590","delivered"],["#1042","Jib","1","290","shipped"],
             ["#1043","Fon","3","870","shipped"],["#1044","Oat","1","290","packing"],
             ["#1045","Pim","2","580","packing"],["#1046","Golf","4","1160","packing"],
             ["#1047","Toey","1","350","packing"],["#1048","Gift","2","640","packing"]],
       script:[[3,4,"shipped"],[1,4,"delivered"],[5,4,"shipped"],[6,2,"2"]],
-      app:boardApp({title:"Orders today",btn:"Print labels",by:"status",big:"order",t:"customer",
-        meta:function(r){return r.items+(r.items==="1"?" item":" items")+" \u00b7 \u0e3f"+Number(r.total).toLocaleString("en-US");}})}
+      app:shopApp}
   };
   var ORDER=Object.keys(D);
   Object.keys(D).forEach(function(k){
@@ -686,6 +715,66 @@
       f.append(g);return f;
     };
   }
+  function salonApp(rows){
+    var f=document.createDocumentFragment();
+    f.append(appHead("Today's chairs","built on nori","New booking"));
+    var who=[];rows.forEach(function(r){if(who.indexOf(r.stylist)<0)who.push(r.stylist);});who.sort();who=who.slice(0,3);
+    var g=h("div","cal");g.append(h("span"));
+    who.forEach(function(w){g.append(h("span","hd",w));});
+    for(var hr=10;hr<16;hr++){var t=h("span","tm",hr+":00");t.style.gridRow=(2+(hr-10)*2)+" / span 2";g.append(t);}
+    rows.forEach(function(r){
+      var m=/^(\d+):(\d+)$/.exec(r.time),col=who.indexOf(r.stylist);if(!m||col<0)return;
+      var slot=(Number(m[1])-10)*2+(Number(m[2])>=30?1:0);if(slot<0||slot>11)return;
+      var b=h("div","bk"+(r.status==="in chair"?" chair":r.status==="done"?" done":""));b.dataset.k=r.id;
+      b.style.gridColumn=String(col+2);b.style.gridRow=(slot+2)+" / span 2";
+      b.append(h("b",null,r.client),h("span",null,r.time+" \u00b7 "+r.service));g.append(b);
+    });
+    f.append(g);return f;
+  }
+  function repairApp(rows){
+    var f=document.createDocumentFragment(),steps=["received","repairing","ready"];
+    f.append(appHead("Track your repair","built on nori"));
+    rows.slice().sort(function(a,b){return a.ticket<b.ticket?-1:1;}).forEach(function(r){
+      var n=steps.indexOf(r.status),row=h("div","trk"+(r.status==="ready"?" ready":""));row.dataset.k=r.id;
+      var who=h("div","who");who.append(h("b",null,r.ticket+" \u00b7 "+r.device),h("span",null,r.problem));
+      var st=h("div","step");
+      steps.forEach(function(x,i){if(i)st.append(h("u",i<=n?"on":null));st.append(h("i",i<=n?"on":null));});
+      row.append(who,st,h("span","st",r.status==="ready"?"Ready to pick up":r.status));
+      f.append(row);
+    });
+    return f;
+  }
+  function roomsApp(rows){
+    var f=document.createDocumentFragment();
+    f.append(appHead("Rooms for rent","built on nori",rows.filter(function(r){return r.status==="vacant";}).length+" free"));
+    var floors=[];rows.forEach(function(r){if(floors.indexOf(r.floor)<0)floors.push(r.floor);});floors.sort().reverse();
+    var bld=h("div","bld"),wall=h("div","wall");bld.append(h("div","roof"));
+    floors.forEach(function(fl){
+      var row=h("div","fl");
+      rows.filter(function(r){return r.floor===fl;}).forEach(function(r){
+        var free=r.status==="vacant",w=h("div","win"+(free?" free":""));w.dataset.k=r.id;
+        w.append(h("b",null,r.room),h("span",null,free?"for rent":(r.tenant||"taken")));
+        if(free)w.append(h("span",null,"\u0e3f"+Number(r.rent).toLocaleString("en-US")));
+        row.append(w);
+      });
+      wall.append(row);
+    });
+    var base=h("div","base");base.append(h("div","door"));
+    bld.append(wall,base);f.append(bld);return f;
+  }
+  function shopApp(rows){
+    var f=document.createDocumentFragment(),box=h("div","msgs");
+    f.append(appHead("Customer messages","built on nori"));
+    rows.slice().sort(function(a,b){return a.order<b.order?-1:1;}).forEach(function(r){
+      if(r.status==="packing")return;
+      var it=r.items+(r.items==="1"?" item":" items"),b=h("div","bub"+(r.status==="delivered"?" dl":""));b.dataset.k=r.id;
+      b.append(h("small",null,"to "+r.customer+" \u00b7 order "+r.order),
+        document.createTextNode(r.status==="delivered"?"Delivered. Thank you for shopping with us!":"Your order ("+it+") is on its way."));
+      box.append(b);
+    });
+    var pk=rows.filter(function(r){return r.status==="packing";}).length;
+    f.append(box,h("div","pk",pk+" more being packed"));return f;
+  }
   // a screen on the wall: who is being served now, and who is next
   function screenApp(o){
     return function(rows){
@@ -711,7 +800,7 @@
         f.append(h("div","catl",gr));
         var g=h("div","tiles2");
         rows.filter(function(r){return r[o.group]===gr;}).forEach(function(r){
-          var t=h("div","tl"+(o.out(r)?" out":"")+(o.free&&o.free(r)?" free":""));t.dataset.k=r.id;
+          var t=h("div","tl"+(o.out(r)?" out":""));t.dataset.k=r.id;
           t.append(h("b",null,r[o.name]),h("span",null,o.sub(r)));g.append(t);
         });
         f.append(g);
