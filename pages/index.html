@@ -75,30 +75,15 @@
   @media (max-width:560px){.show-tabs button{padding:7px 14px}}
   .stage-head{display:flex;justify-content:center;margin-bottom:12px}
 
-  /* why */
-  .spectrum{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:6px 0 8px}
-  .spectrum .track{position:absolute;top:9px;height:2px;left:calc(16.6667% + 2px);right:calc(16.6667% + 2px);background:var(--line)}
-  .stop{position:relative;text-align:center;padding:0 10px}
-  .stop .verb{display:block;margin-top:10px}
-  .stop .dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);position:relative;z-index:1}
-  .stop h3{margin:10px 0 4px;font-size:16px}
-  .stop p{margin:0;font-size:14px;color:var(--muted)}
-  .stop.hl .dot{background:var(--ink);width:22px;height:22px;margin-top:-3px}
-  @media (max-width:760px){
-    .spectrum{grid-template-columns:1fr;row-gap:26px;padding-left:34px}
-    .spectrum .track{top:8px;bottom:8px;left:9px;right:auto;width:2px;height:auto}
-    .stop{text-align:left;padding:0}
-    .stop .dot{position:absolute;left:-32px;top:3px}
-    .stop.hl .dot{left:-33px}
-  }
 
   /* features */
   .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 20px}
   .card .label{display:block;margin-bottom:8px}
   .card p{margin:0;font-size:14.5px;color:var(--muted)}
   @media (max-width:820px){.cards{grid-template-columns:1fr 1fr}}
-  @media (max-width:540px){.cards{grid-template-columns:1fr}}
+  @media (max-width:540px){.cards,.cards.two{grid-template-columns:1fr}}
 
 
   /* build with your agent */
@@ -115,20 +100,6 @@
   .chat .out{margin-top:12px;color:#a1a1aa}
   .chat .ok{color:#4ade80}.chat .no{color:#fbbf24}
   @media (max-width:720px){.steps{grid-template-columns:1fr}}
-  /* messy sheets */
-  .tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:8px 10px;background:var(--well);border-bottom:1px solid var(--line)}
-  .fname{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:600;margin-right:6px}
-  .tab{font-size:12px;color:var(--muted);padding:2px 10px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
-  .tab.on{color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .scroll{overflow-x:auto}
-  table.sched{font-size:11.5px;min-width:640px}
-  table.sched th,table.sched td{padding:6px 5px;white-space:nowrap}
-  table.sched th:last-child,table.sched td:last-child{white-space:normal;min-width:100px}
-  .pane{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
-  .pane table{width:100%;border-collapse:collapse;font-size:13px}
-  .pane th,.pane td{text-align:left;padding:8px 14px;border-bottom:1px solid var(--line)}
-  .pane tr:last-child td{border-bottom:0}
-  .pane th{color:var(--muted);font-weight:600;background:var(--well)}
 
   /* closing and footer */
   .closing{text-align:center;padding:clamp(56px,9vw,96px) 0}
@@ -307,9 +278,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top">nori</a>
     <nav class="top" aria-label="Main">
-      <a href="#see">See it</a>
       <a href="#agent">Agents</a>
-      <a href="#why">Why</a>
       <a href="#features">Features</a>
       <a href="https://github.com/ssupawat/nori" target="_blank" rel="noopener">GitHub</a>
     </nav>
@@ -384,67 +353,16 @@
     </div>
   </section>
 
-  <section id="why">
-    <div class="wrap">
-      <h2>The missing middle</h2>
-      <p class="lede">Your team's tools outgrew the spreadsheet, but a database or BaaS is built for products with thousands of users.
-      nori is sized for one business and its team.</p>
-      <div class="spectrum">
-        <div class="track" aria-hidden="true"></div>
-        <div class="stop">
-          <span class="dot"></span>
-          <span class="verb">Google Sheets</span>
-          <h3>Not made for apps</h3>
-          <p>Shared links, no accounts, quotas.</p>
-        </div>
-        <div class="stop hl">
-          <span class="dot"></span>
-          <span class="verb">nori</span>
-          <h3>Sized for your team</h3>
-          <p>A login for each person, an API, audit trail, backups.</p>
-        </div>
-        <div class="stop">
-          <span class="dot"></span>
-          <span class="verb">Database / BaaS</span>
-          <h3>Built for products</h3>
-          <p>Scale, plans and SDKs a team of ten doesn't need.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="features">
     <div class="wrap">
       <h2>Everything the sheet was missing</h2>
-      <p class="lede">Import your spreadsheet, then build your tools on the API.</p>
-      <div class="cards">
-        <div class="card"><span class="label">One binary</span><p>No database to set up. One process over one file, durable on every write.</p></div>
-        <div class="card"><span class="label">Import .xlsx</span><p>Every sheet becomes a table. Number and date columns are detected for you.</p></div>
+      <p class="lede">What a shared spreadsheet can't give your team.</p>
+      <div class="cards two">
         <div class="card"><span class="label">Accounts &amp; roles</span><p>A login for everyone on the team: admin, editor or viewer. Builder keys for your coding agent.</p></div>
-        <div class="card"><span class="label">REST API</span><p>Filter, sort, page and increment. A builder key sees the schema, never the data.</p></div>
         <div class="card"><span class="label">Audit &amp; backups</span><p>Every write is logged. Scheduled dumps to disk or an S3 bucket.</p></div>
         <div class="card"><span class="label">Your brand</span><p>Your business's name, color and logo on the dashboard and sign-in page.</p></div>
+        <div class="card"><span class="label">Messy sheets welcome</span><p>Thai and English, time ranges as text, blank cells: nori imports your sheet as it is.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section id="messy">
-    <div class="wrap">
-      <h2>Messy sheets welcome</h2>
-        <p class="lede">Thai and English, time ranges as text, blank cells: nori takes it as-is.</p>
-        <div class="pane">
-          <div class="tabs">
-            <span class="fname">ward.xlsx</span>
-            <span class="tab on">Doctors</span>
-          </div>
-          <div class="scroll">
-            <table class="sched">
-              <tr><th>name</th><th>dept</th><th>type</th><th>mon</th><th>tue</th><th>wed</th><th>thu</th><th>fri</th><th>sat</th><th>sun</th><th>note</th></tr>
-              <tr><td>อนันต์</td><td>Med</td><td>Full time</td><td>09:00-12:00</td><td>13:00-16:00</td><td>09:00-16:00</td><td>09:00-16:00</td><td></td><td>09:00-12:00</td><td></td><td>ไม่รับ New case</td></tr>
-              <tr><td>พลอย</td><td>GP</td><td>Full time</td><td>09:00-16:00</td><td>09:00-16:00</td><td></td><td></td><td>09:00-12:00</td><td></td><td>09:00-16:00</td><td>ไม่รับ New case // ถ้า consult ให้ Line ถามก่อน</td></tr>
-            </table>
-          </div>
-        </div>
     </div>
   </section>
 
