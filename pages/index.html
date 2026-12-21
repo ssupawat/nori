@@ -67,7 +67,7 @@
   .show-pick{margin:0 0 22px}
   .show-tabs{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:4px}
   .show-tabs::-webkit-scrollbar{display:none}
-  .show-tabs button{font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-radius:8px;padding:7px 18px;
+  .show-tabs button{font:inherit;font-size:14px;font-weight:500;background:none;border:0;border-radius:8px;padding:7px 13px;
     cursor:pointer;color:var(--muted);white-space:nowrap;transition:color .2s,background-color .2s,box-shadow .2s}
   .show-tabs button:hover{color:var(--ink)}
   .show-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -244,6 +244,21 @@
   .bub small{display:block;font-size:10px;color:var(--muted);margin-bottom:1px}
   .bub.dl{background:#dcfce7}
   .pk{font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
+  /* thai massage: who takes the next walk-in */
+  .rot .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:2px 2px 6px;font-weight:600}
+  .rot .nx{display:flex;align-items:center;gap:12px;border:1px solid #86efac;background:#f0fdf4;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#e4e4e7;color:#3f3f46;flex:none}
+  .rot .nx .av{width:42px;height:42px;font-size:17px;background:#15803d;color:#fff}
+  .rot .nx b{display:block;font-size:16px}.rot .nx span{font-size:11px;color:#15803d}
+  .rot .then{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .rot .then div{display:flex;align-items:center;gap:6px;font-size:12px;border:1px solid #e4e4e7;border-radius:99px;padding:3px 10px 3px 3px;background:#fff}
+  .rot .then .av{width:24px;height:24px;font-size:11px}
+  .rot .busy{display:flex;align-items:center;gap:8px;padding:5px 2px;border-top:1px solid #f4f4f5;font-size:12px}
+  .rot .busy .av{width:26px;height:26px;font-size:11px;background:#fef3c7;color:#92400e}
+  .rot .busy b{flex:none}.rot .busy span:not(.av){flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rot .busy em{font-style:normal;font-family:var(--mono);font-size:11px;color:#92400e}
+  .rot .off{font-size:11px;color:var(--soft);margin-top:6px}
+  .nx.hit,.then div.hit,.busy.hit{animation:hit 1.4s ease-out}
   /* a screen on the wall: dark, big, read from across the room */
   .app-root:has(.tv){padding:0}.app-root:has(.tv)::after{display:none}
   .tv{background:#0b0b0d;color:#fafafa;height:100%;min-height:300px;padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -514,6 +529,14 @@
             ["14:00","June","color","Joy","booked"],["15:00","Bow","nails","Ann","booked"]],
       script:[[1,4,"done"],[3,4,"in chair"],[4,3,"Joy"],[5,4,"in chair"]],
       app:salonApp},
+    massage:{name:"Thai massage",file:"massage.xlsx",table:"therapists",url:"your-spa.example",
+      tables:"therapists, bookings, services",text:"Whoever is next in the rotation takes the walk-in.",
+      cols:[{n:"therapist"},{n:"turn",num:1},{n:"status",opts:["free","busy","off"]},{n:"until"},{n:"service"}],
+      rows:[["Pla","1","free","",""],["Noi","2","free","",""],["Jan","3","busy","15:30","Thai massage 60 min"],
+            ["Kaew","4","busy","16:00","foot massage 60 min"],["Som","5","free","",""],["Dao","6","busy","15:00","oil massage 90 min"],
+            ["Fon","7","off","",""],["Lek","8","busy","16:30","Thai massage 120 min"]],
+      script:[[0,2,"busy"],[0,3,"16:30"],[0,4,"Thai massage 90 min"],[0,1,"9"],[5,2,"free"],[5,3,""]],
+      app:massageApp},
     repair:{name:"Repair shop",file:"repair.xlsx",table:"jobs",url:"your-repair.example",
       tables:"jobs, parts, customers",text:"Customers check their repair without calling the shop.",
       cols:[{n:"ticket"},{n:"device"},{n:"problem"},{n:"tech"},{n:"status",opts:["received","repairing","ready"]}],
@@ -730,6 +753,24 @@
       b.append(h("b",null,r.client),h("span",null,r.time+" \u00b7 "+r.service));g.append(b);
     });
     f.append(g);return f;
+  }
+  function massageApp(rows){
+    var f=document.createDocumentFragment(),w=h("div","rot"),byTurn=function(a,b){return (Number(a.turn)||0)-(Number(b.turn)||0);};
+    var free=rows.filter(function(r){return r.status==="free";}).sort(byTurn);
+    var busy=rows.filter(function(r){return r.status==="busy";}).sort(function(a,b){return a.until<b.until?-1:1;});
+    var off=rows.filter(function(r){return r.status==="off";});
+    f.append(appHead("Therapist rotation","built on nori",free.length+" free"));
+    var av=function(r){return h("span","av",String(r.therapist).charAt(0));};
+    w.append(h("div","lbl","Next walk-in goes to"));
+    if(free[0]){var nx=h("div","nx"),t=h("div");nx.dataset.k=free[0].id;
+      t.append(h("b",null,free[0].therapist),h("span",null,"turn "+free[0].turn));nx.append(av(free[0]),t);w.append(nx);}
+    if(free.length>1){var th=h("div","then");
+      free.slice(1).forEach(function(r){var c=h("div");c.dataset.k=r.id;c.append(av(r),document.createTextNode(r.therapist));th.append(c);});
+      w.append(h("div","lbl","Then"),th);}
+    w.append(h("div","lbl","With a customer"));
+    busy.forEach(function(r){var b=h("div","busy");b.dataset.k=r.id;b.append(av(r),h("b",null,r.therapist),h("span",null,r.service),h("em",null,"until "+r.until));w.append(b);});
+    if(off.length)w.append(h("div","off","Off today: "+off.map(function(r){return r.therapist;}).join(", ")));
+    f.append(w);return f;
   }
   function repairApp(rows){
     var f=document.createDocumentFragment(),steps=["received","repairing","ready"];
