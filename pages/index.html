@@ -103,9 +103,6 @@
   .hero .sub{margin-left:auto;margin-right:auto}
   .hero .ctas,.hero .swatchline{justify-content:center}
   .hero .ctas .friction{flex-basis:100%;margin-top:2px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);
-    background:var(--paper);border-radius:99px;padding:4px 12px 4px 6px;margin-bottom:18px}
-  .eyebrow b{background:var(--brand,#18181b);color:var(--brand-on,#fff);border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:600}
   .stage-wrap{max-width:1260px;padding-bottom:clamp(40px,6vw,72px)}
   .stage-head{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
   .stage-row{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;justify-content:center}
@@ -241,15 +238,13 @@
   <div class="wrap">
     <div class="hero">
       <div>
-        <span class="eyebrow"><b>live</b> Edit the table below and watch the app change</span>
         <h1>Import a spreadsheet, get an API.</h1>
-        <p class="sub">nori is a single-binary backend. Run it, sign in as admin, drop in an
-        .xlsx, and every sheet becomes a private table with a CRUD API, accounts,
-        and an admin dashboard.</p>
+        <p class="sub">Drop in an .xlsx. Every sheet becomes a private table with an API,
+        logins and an admin dashboard. One binary.</p>
         <div class="ctas">
           <a class="btn primary" href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">Get started</a>
           <a class="btn ghost" href="https://demo.runnori.com" target="_blank" rel="noopener">Try the live demo</a>
-          <p class="friction">Demo login admin / demo1234, on a shared server wiped now and then &middot; one binary, self-hosting free forever</p>
+          <p class="friction">Demo login admin / demo1234 &middot; free and open source</p>
         </div>
       </div>
     </div>
@@ -274,7 +269,7 @@
         </span>
       </div>
       </div>
-      <p class="hint" id="hint" aria-live="polite"><span class="live"></span><span id="hint-text">Watch an edit travel from the table, through the API, into the app</span>
+      <p class="hint" id="hint" aria-live="polite"><span class="live"></span><span id="hint-text">Edit a cell, watch the app change</span>
         <button type="button" id="replay" hidden>Replay</button></p>
     </div>
     <div class="stage" id="stage">
@@ -300,29 +295,27 @@
   <section id="why">
     <div class="wrap">
       <h2>The missing middle</h2>
-      <p class="lede">Building a web app on Google Sheets breaks down the moment it gets real:
-      no accounts, shared links, quotas. The standard advice is jump to a Backend-as-a-Service,
-      but that is a pile of decisions (provider, plan, schema, SDK, auth flows) before a single
-      row of your data ships. nori is the step in between: auth, data, and the backend basics.</p>
+      <p class="lede">Google Sheets isn't built for apps. A database or BaaS wants every decision on day one.
+      nori is the step in between.</p>
       <div class="spectrum">
         <div class="track" aria-hidden="true"></div>
         <div class="stop">
           <span class="dot"></span>
           <span class="verb">Google Sheets</span>
           <h3>Not made for apps</h3>
-          <p>Shared links instead of accounts, OAuth plumbing when it gets serious, quotas, and one stray edit away from a broken backend.</p>
+          <p>Shared links, no accounts, quotas.</p>
         </div>
         <div class="stop hl">
           <span class="dot"></span>
           <span class="verb">nori</span>
           <h3>Auth, data, and the basics</h3>
-          <p>Your spreadsheet as a private backend: accounts and roles, a resource-shaped API, audit trail and backups. Nothing else to decide. Self-hosted in one command.</p>
+          <p>Accounts and roles, an API, audit trail, backups.</p>
         </div>
         <div class="stop">
           <span class="dot"></span>
           <span class="verb">Database / BaaS</span>
           <h3>Every choice, day one</h3>
-          <p>Provider, plan, schema, SDK, auth flows. Powerful, but most of it goes unused while all you need is one table behind login.</p>
+          <p>Provider, plan, schema, SDK, auth. Mostly unused.</p>
         </div>
       </div>
     </div>
@@ -331,14 +324,13 @@
   <section id="how">
     <div class="wrap">
       <h2>Three steps, one binary</h2>
-      <p class="lede">One process over one file, durable on every write. That is the whole deployment.</p>
       <ol class="steps">
         <li><b>Run it</b>
-          <p>One binary, no database to set up. Downloads and the start command are in the <a href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">README</a>.</p></li>
+          <p>One binary, no database. See the <a href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">README</a>.</p></li>
         <li><b>Import an .xlsx</b>
-          <p>Every sheet becomes a table. The <a href="https://demo.runnori.com" target="_blank" rel="noopener">live demo</a> has a clinic workbook loaded.</p></li>
+          <p>Every sheet becomes a table.</p></li>
         <li><b>Build on the API</b>
-          <p>REST with sessions, roles, and revocable keys. The docs are written for your coding agents: Claude Code, Cursor, Codex.</p></li>
+          <p>REST with logins, roles and API keys. Docs written for coding agents.</p></li>
       </ol>
     </div>
   </section>
@@ -346,20 +338,19 @@
   <section id="use-cases">
     <div class="wrap">
       <h2>Where nori fits</h2>
-      <p class="lede">Small teams run on workbooks: a few sheets, one per subject. Imported,
-      the workbook runs the place, and each app on top is a page that reads and writes it over the API:</p>
+      <p class="lede">Small teams already run on workbooks. Import one, build the app on top.</p>
       <div class="apps">
         <div class="app-card">
           <div class="body"><b>Clinic front desk</b><span class="sheets">visits &middot; schedule &middot; staff</span>
-            <p>The counter calls the next patient, the head nurse publishes the rota, everyone finds a colleague's phone.</p></div>
+            <p>Call the next patient, publish the rota.</p></div>
         </div>
         <div class="app-card">
           <div class="body"><b>Factory shop floor</b><span class="sheets">work_orders &middot; machines &middot; downtime</span>
-            <p>Line leads log output as it happens, operators report stops, the plant manager sees where the hours went.</p></div>
+            <p>Log output, report stops, see the downtime.</p></div>
         </div>
         <div class="app-card">
           <div class="body"><b>Coffee shop</b><span class="sheets">menu &middot; orders &middot; stock</span>
-            <p>The counter takes orders, the bar works the queue, the owner sees what to reorder before the milk runs out.</p></div>
+            <p>Take orders, work the queue, know what to reorder.</p></div>
         </div>
       </div>
       <p class="storylabel">Messy sheets welcome: a small hospital ward</p>
@@ -377,8 +368,7 @@
             </table>
           </div>
         </div>
-        <p class="asis">nori takes it as-is: Thai and English in one sheet, time ranges as plain
-        text, blank cells stay blank. The sheet is the schema.</p>
+        <p class="asis">Thai and English, time ranges as text, blank cells: nori takes it as-is.</p>
       </div>
     </div>
   </section>
@@ -409,7 +399,7 @@
 
   var D={
     clinic:{file:"clinic.xlsx",table:"visits",url:"your-clinic.example",
-      text:"The visits table is the queue board. Calling a patient is one PATCH; the card moves when the app reads the JSON.",
+      text:"Calling a patient is one PATCH.",
       cols:[{n:"queue",num:1},{n:"patient"},{n:"reason"},{n:"nurse"},{n:"status",opts:["waiting","seen","done"]}],
       rows:[["101","patient-001","prescription","Mali","seen"],["102","patient-002","follow-up","Kanya","waiting"],
             ["103","patient-003","follow-up","Somchai","seen"],["104","patient-004","checkup","Nok","done"],
@@ -418,7 +408,7 @@
       script:[[1,4,"seen"],[4,4,"seen"],[0,4,"done"],[7,1,"Khun Somsri"],[6,4,"seen"]],
       app:clinicApp},
     factory:{file:"factory.xlsx",table:"work_orders",url:"your-factory.example",
-      text:"work_orders is the line board. Type a count and the bar fills; type a word in a number column and nori answers 400.",
+      text:"A word in a number column gets a 400.",
       cols:[{n:"wo"},{n:"product"},{n:"line"},{n:"qty_target",num:1},{n:"qty_done",num:1},{n:"status",opts:["planned","running","done"]}],
       rows:[["WO-003","Bushing 30","Line A","200","40","running"],["WO-004","Shaft 12mm","Line A","800","560","running"],
             ["WO-005","Gear 24T","Line A","200","0","planned"],["WO-009","Hinge plate","Line B","800","80","running"],
@@ -427,7 +417,7 @@
       script:[[0,4,"150"],[3,4,"lots"],[3,4,"1,040"],[3,3,"1200"],[2,5,"running"],[6,4,"200"],[6,5,"done"]],
       app:factoryApp},
     cafe:{file:"cafe.xlsx",table:"menu",url:"your-cafe.example",
-      text:"The menu table is the counter. Mark an item sold out and it greys out on every till that reads the menu.",
+      text:"Sold out on one till, greyed out on every till.",
       cols:[{n:"item"},{n:"category"},{n:"price",num:1},{n:"available",opts:["yes","no"]}],
       rows:[["Espresso","coffee","55","yes"],["Latte","coffee","70","yes"],["Cappuccino","coffee","70","yes"],
             ["Mocha","coffee","80","yes"],["Thai iced tea","tea","60","yes"],["Matcha latte","tea","85","yes"],
@@ -643,7 +633,7 @@
   function takeOver(){
     if(userTook)return;userTook=true;token++;clearTimers();
     document.querySelectorAll(".cell.auto").forEach(function(e){e.classList.remove("auto");});
-    hint("Your turn: every cell is live. Try a word in a number column.",true);
+    hint("Your turn: try a word in a number column.",true);
   }
   // scroll the table (never the page) so the cell being edited is in view
   function reveal(el){
@@ -655,7 +645,7 @@
   function play(){
     var my=++token;clearTimers();
     if(userTook)return;
-    hint("Watch an edit travel from the table, through the API, into the app");
+    hint("Edit a cell, watch the app change");
     var steps=cur.script.slice(),t=reduce?600:1100;
     steps.forEach(function(s){
       var r=s[0],c=s[1],v=s[2];
@@ -677,7 +667,7 @@
       },t);
       t+=(cur.cols[c].opts?2300:2600+v.length*55);
     });
-    later(function(){if(my===token){userTook=true;hint("Your turn: every cell is live. Try a word in a number column.",true);}},t);
+    later(function(){if(my===token){userTook=true;hint("Your turn: try a word in a number column.",true);}},t);
   }
   function reset(k){
     D[k].rows=D[k].init.map(function(r){return r.slice();});lastErr={};
@@ -697,7 +687,7 @@
       var k=b.dataset.show;if(k===key)return;
       token++;clearTimers();
       if(!started[k]){started[k]=1;userTook=false;reset(k);select(k);play();}
-      else{select(k);hint("Your turn: every cell is live. Try a word in a number column.",true);}
+      else{select(k);hint("Your turn: try a word in a number column.",true);}
     });
   });
   $("replay").addEventListener("click",function(){userTook=false;reset(key);select(key);play();});
