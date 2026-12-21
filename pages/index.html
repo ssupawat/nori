@@ -43,6 +43,10 @@
   .btn.primary{background:var(--brand,#18181b);color:var(--brand-on,#fff)}
   .btn.primary:hover{filter:brightness(1.35)}
   .btn.wide-btn{min-width:min(320px,100%)}
+  .btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);cursor:pointer;font-family:inherit}
+  .btn.ghost:hover{border-color:var(--soft)}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .ctas .btn{min-width:min(240px,100%)}
   .note{font-size:13px;color:var(--soft);margin:12px 0 0}
   .note a{color:var(--muted)}
   .dock{position:fixed;left:50%;bottom:18px;z-index:20;transform:translate(-50%,170%);transition:transform .35s ease}
@@ -243,7 +247,7 @@
     <h1>Import a spreadsheet, get an API.</h1>
     <p class="sub">Turn the spreadsheet your business runs on into a private backend for your team's own tools: logins, an API and an admin dashboard. One binary.</p>
     <div id="start">
-      <a class="btn primary wide-btn" href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">Get started</a>
+      <div class="ctas"><a class="btn primary" href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">Get started</a><button type="button" class="btn ghost agent-copy" title="Copies a prompt for Claude Code, Cursor or Codex">Deploy with your agent</button></div>
       <p class="note">Free and open source &middot; or <a href="https://demo.runnori.com" target="_blank" rel="noopener">try the live demo</a> (admin / demo1234)</p>
     </div>
   </div>
@@ -359,7 +363,7 @@
   <section class="closing" id="end">
     <div class="wrap">
       <h2>Ready to give your team its own tools?</h2>
-      <a class="btn primary wide-btn" href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">Get started</a>
+      <div class="ctas"><a class="btn primary" href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">Get started</a><button type="button" class="btn ghost agent-copy" title="Copies a prompt for Claude Code, Cursor or Codex">Deploy with your agent</button></div>
       <p class="note">Free and open source &middot; MIT license</p>
     </div>
   </section>
@@ -838,6 +842,22 @@ applyBrand("#18181b");
 document.querySelectorAll(".swatch").forEach(function(b){
   b.addEventListener("click",function(){applyBrand(b.dataset.color)});
 });
+// "Deploy with your agent": copies a one-line prompt; the steps live in
+// docs/agent-deploy.md so they change without touching this page
+(function(){
+  var prompt="Deploy nori to Fly.io for me by following https://raw.githubusercontent.com/ssupawat/nori/main/docs/agent-deploy.md";
+  function fallback(){var t=document.createElement("textarea");t.value=prompt;document.body.append(t);t.select();
+    try{document.execCommand("copy")}catch(e){}t.remove();}
+  document.querySelectorAll(".agent-copy").forEach(function(b){
+    var label=b.textContent,timer;
+    b.addEventListener("click",function(){
+      var done=function(){b.textContent="Copied. Paste it into your agent";clearTimeout(timer);
+        timer=setTimeout(function(){b.textContent=label},2600);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(prompt).then(done,function(){fallback();done();});
+      else{fallback();done();}
+    });
+  });
+})();
 // the bottom "Get started" shows once the hero's button has scrolled away,
 // and hides again at the closing one
 (function(){

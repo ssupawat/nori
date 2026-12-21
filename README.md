@@ -20,6 +20,16 @@ ADMIN_PASS=change-me ./nori -addr :8080 -data ./data   # admin password: 8+ char
 
 Open http://localhost:8080, sign in as admin, then import an .xlsx (no file at hand: `GET /api/sample.xlsx` generates one).
 
+### Deploy with your agent
+
+To put nori online without reading the deploy guide, paste this into Claude Code, Cursor or Codex:
+
+```
+Deploy nori to Fly.io for me by following https://raw.githubusercontent.com/ssupawat/nori/main/docs/agent-deploy.md
+```
+
+The agent installs flyctl, has you sign in, and deploys the latest release: [docs/agent-deploy.md](docs/agent-deploy.md).
+
 ## Documentation
 
 - [docs/api.md](docs/api.md): the whole API, endpoints, auth and roles, column types, import format

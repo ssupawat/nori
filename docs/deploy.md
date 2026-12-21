@@ -4,6 +4,8 @@ nori is one process over one file, so any host that hands you a disk works.
 
 ## Fly.io
 
+Letting a coding agent do it: [agent-deploy.md](agent-deploy.md) walks it through these same steps against the latest release.
+
 ```sh
 fly launch --no-deploy                              # reads fly.toml
 fly volumes create nori_data --size 3 --region sin  # same region as the app
