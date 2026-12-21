@@ -35,7 +35,7 @@
   @media (max-width:640px){nav.top{display:none}}
 
   /* hero: what it is, one button */
-  .hero{padding:clamp(48px,7vw,84px) 0 clamp(36px,5vw,56px);text-align:center}
+  .hero{padding:clamp(44px,6vw,72px) 0 clamp(36px,5vw,52px);text-align:center}
   h1{font-size:clamp(34px,6vw,58px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 14px}
   .sub{font-size:clamp(16px,2vw,19px);color:var(--muted);margin:0 auto 26px;max-width:46ch}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;
@@ -56,6 +56,9 @@
 
   /* sections */
   section{padding:clamp(40px,6vw,64px) 0;border-top:1px solid var(--line)}
+  #see{border-top:0;padding-top:0}
+  .see-head{text-align:center}.see-head .lede{margin:0 auto 14px}
+  .see-head .show-pick{margin-bottom:18px}.see-head .show-desc{margin:10px auto 0}
   h2{font-size:clamp(22px,3vw,28px);margin:0 0 10px}
   .lede{color:var(--muted);margin:0 0 26px;max-width:56ch}
 
@@ -97,6 +100,21 @@
   @media (max-width:820px){.cards{grid-template-columns:1fr 1fr}}
   @media (max-width:540px){.cards{grid-template-columns:1fr}}
 
+
+  /* build with your agent */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+  .steps .card p{margin-top:6px}
+  .linkbtn{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:0;padding:0;margin-top:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .chat{border:1px solid #27272a;border-radius:var(--radius);background:#18181b;color:#e4e4e7;overflow:hidden}
+  .chat .pbar{background:#18181b;border-color:#27272a;color:#e4e4e7}
+  .chat .pbar .sub2{color:#71717a}
+  .chat .body{padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7}
+  .chat .you{color:#fafafa;white-space:pre-wrap}
+  .chat .you::before{content:"> ";color:#71717a}
+  .chat .key{color:#a1a1aa}
+  .chat .out{margin-top:12px;color:#a1a1aa}
+  .chat .ok{color:#4ade80}.chat .no{color:#fbbf24}
+  @media (max-width:720px){.steps{grid-template-columns:1fr}}
   /* messy sheets */
   .tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:8px 10px;background:var(--well);border-bottom:1px solid var(--line)}
   .fname{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:600;margin-right:6px}
@@ -227,6 +245,7 @@
     <a class="brand" href="#top">nori</a>
     <nav class="top" aria-label="Main">
       <a href="#see">See it</a>
+      <a href="#agent">Agents</a>
       <a href="#why">Why</a>
       <a href="#features">Features</a>
       <a href="https://github.com/ssupawat/nori" target="_blank" rel="noopener">GitHub</a>
@@ -245,7 +264,7 @@
   </div>
 
   <section id="see">
-    <div class="wrap"><h2>The sheet is the backend</h2>
+    <div class="wrap see-head">
       <p class="lede">A clinic, a factory, a coffee shop, or yours.</p>
       <div class="show-pick">
         <div class="show-tabs" role="tablist" aria-label="Example spreadsheets">
@@ -280,6 +299,28 @@
     </div>
       <div class="show-cap">
         <a href="https://demo.runnori.com" target="_blank" rel="noopener">Try it on the live demo &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="agent">
+    <div class="wrap">
+      <h2>Build your tools with your agent</h2>
+      <p class="lede">Already vibe coding? Your agent gets the tables, never the data.</p>
+      <div class="steps">
+        <div class="card"><span class="label">Deploy</span><p>Paste one prompt. Your agent puts nori online on Fly.io.</p>
+          <button type="button" class="linkbtn agent-copy">Copy the prompt</button></div>
+        <div class="card"><span class="label">Import</span><p>Sign in and drop in your .xlsx. Every sheet becomes a table.</p></div>
+        <div class="card"><span class="label">Build</span><p>Create a builder key, then tell your agent what the team needs.</p></div>
+      </div>
+      <div class="chat" role="figure" aria-label="An agent building on nori with a builder key">
+        <div class="pbar"><span class="ttl">Your agent</span><span class="sub2">Claude Code, Cursor, Codex</span></div>
+        <div class="body">
+          <div class="you">Build a queue screen for the front desk. The backend is nori at https://acme-clinic.fly.dev, read /llms.txt first. Key: <span class="key">nri_7f3c&hellip; (builder)</span></div>
+          <div class="out"><span class="ok">&#10003;</span> read /llms.txt: 3 tables, visits &middot; schedule &middot; staff<br>
+          <span class="ok">&#10003;</span> built queue.html: waiting, seen, done, and a Call next button<br>
+          <span class="no">&middot;</span> GET /api/tables/visits/rows &rarr; 403 for this key, so no patient was read</div>
+        </div>
       </div>
     </div>
   </section>
