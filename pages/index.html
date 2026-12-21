@@ -74,10 +74,6 @@
   @media (max-width:720px){.show-tabs{grid-template-columns:1fr;gap:10px}.show-tabs .d{display:none}
     .show-tabs button[aria-selected="true"] .d{display:block}}
   .stage-head{display:flex;justify-content:center;margin-bottom:12px}
-  .swatchline{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
-  .swatches{display:flex;gap:8px}
-  .swatch{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0}
-  .swatch[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
 
   /* why */
   .spectrum{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:6px 0 8px}
@@ -212,7 +208,7 @@
   .tl span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
   .tl.out{background:#f4f4f5;opacity:.55}
   .tl.out span{color:#dc2626}
-  .show-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+  .show-cap{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
   .show-cap a{color:var(--ink);font-weight:600}
   @media (max-width:1100px){
     .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -283,14 +279,6 @@
       </div>
     </div>
       <div class="show-cap">
-        <div class="swatchline"><span>Your brand:</span>
-          <span class="swatches" role="group" aria-label="Try a brand color">
-          <button class="swatch" type="button" data-color="#18181b" style="background:#18181b" aria-pressed="true" title="Default"></button>
-          <button class="swatch" type="button" data-color="#3db83d" style="background:#3db83d" aria-pressed="false" title="Green"></button>
-          <button class="swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-pressed="false" title="Blue"></button>
-          <button class="swatch" type="button" data-color="#facc15" style="background:#facc15" aria-pressed="false" title="Amber"></button>
-        </span>
-        </div>
         <a href="https://demo.runnori.com" target="_blank" rel="noopener">Try it on the live demo &rarr;</a>
       </div>
     </div>
@@ -710,9 +698,6 @@ function hexToHsl(hex){
     h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
   return{h:h,s:s*100,l:l*100};
 }
-function textOn(hex){ // dark text only on light colors (relative luminance)
-  var n=parseInt(hex.replace("#",""),16),c=[(n>>16)&255,(n>>8)&255,n&255].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});
-  return .2126*c[0]+.7152*c[1]+.0722*c[2]>.4?"#18181b":"#ffffff";}
 function hash(str){
   var x=2166136261;
   for(var i=0;i<str.length;i++){x^=str.charCodeAt(i);x=Math.imul(x,16777619);}
@@ -826,22 +811,8 @@ var resizeTimer;
 window.addEventListener("resize",function(){
   clearTimeout(resizeTimer);resizeTimer=setTimeout(paintBg,150);
 });
-function applyBrand(hex){
-  var root=document.documentElement;
-  root.style.setProperty("--brand",hex);
-  root.style.setProperty("--brand-on",textOn(hex));
-  brandColor=hex;
-  paintBg();
-  paintFavicon();
-  document.querySelectorAll(".swatch").forEach(function(b){
-    b.setAttribute("aria-pressed",String(b.dataset.color===hex));
-  });
-}
 paintBg();
-applyBrand("#18181b");
-document.querySelectorAll(".swatch").forEach(function(b){
-  b.addEventListener("click",function(){applyBrand(b.dataset.color)});
-});
+paintFavicon();
 // "Deploy with your agent": copies a one-line prompt; the steps live in
 // docs/agent-deploy.md so they change without touching this page
 (function(){
