@@ -66,7 +66,6 @@
   .show-tabs button{font:inherit;text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:2px 0 2px 14px;
     cursor:pointer;color:var(--soft);transition:color .2s,border-color .2s}
   .show-tabs button:hover{color:var(--muted)}
-  .show-tabs .num{display:block;font-family:var(--mono);font-size:11px;color:var(--soft)}
   .show-tabs b{display:block;font-size:16px}
   .show-tabs .d{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px;opacity:0;transition:opacity .25s}
   .show-tabs button[aria-selected="true"]{border-left-color:var(--ink);color:var(--ink)}
@@ -250,12 +249,12 @@
 
   <section id="see">
     <div class="wrap"><h2>The sheet is the backend</h2>
-      <p class="lede">Three businesses, each running its own tools on its own workbook.</p></div>
+      <p class="lede">A clinic, a factory, a coffee shop, or yours.</p></div>
     <div class="wide stage-wrap" id="showcase">
       <div class="show-tabs" role="tablist" aria-label="Example workbooks">
-        <button type="button" role="tab" data-show="clinic" aria-selected="true"><span class="num">01</span><b>Clinic front desk</b><span class="d">visits, schedule, staff. Calling a patient is one PATCH.</span></button>
-        <button type="button" role="tab" data-show="factory" aria-selected="false"><span class="num">02</span><b>Factory shop floor</b><span class="d">work_orders, machines, downtime. A word in a number column gets a 400.</span></button>
-        <button type="button" role="tab" data-show="cafe" aria-selected="false"><span class="num">03</span><b>Coffee shop</b><span class="d">menu, orders, stock. Sold out on one till, greyed out on every till.</span></button>
+        <button type="button" role="tab" data-show="clinic" aria-selected="true"><b>Clinic front desk</b><span class="d">visits, schedule, staff. Calling a patient is one PATCH.</span></button>
+        <button type="button" role="tab" data-show="factory" aria-selected="false"><b>Factory shop floor</b><span class="d">work_orders, machines, downtime. A word in a number column gets a 400.</span></button>
+        <button type="button" role="tab" data-show="cafe" aria-selected="false"><b>Coffee shop</b><span class="d">menu, orders, stock. Sold out on one till, greyed out on every till.</span></button>
       </div>
       <div class="stage-head">
         <p class="hint" id="hint" aria-live="polite"><span class="live"></span><span id="hint-text">Edit a cell, watch the app change</span>
