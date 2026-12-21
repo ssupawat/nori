@@ -12,23 +12,33 @@ nori is for internal tools: the back office of your own business, used by your t
 
 ## Quick start
 
-```sh
-(cd ui && npm ci && npm run build)   # builds the dashboard (Node 22)
-go build -o nori .                   # or download a binary from GitHub Releases
-ADMIN_PASS=change-me ./nori -addr :8080 -data ./data   # admin password: 8+ characters
-```
-
-Open http://localhost:8080, sign in as admin, then import an .xlsx (no file at hand: `GET /api/sample.xlsx` generates one).
-
 ### Deploy with your agent
 
-To put nori online without reading the deploy guide, paste this into Claude Code, Cursor or Codex:
+To put nori online, paste this into Claude Code, Cursor or Codex:
 
 ```
 Deploy nori to Fly.io for me by following https://raw.githubusercontent.com/ssupawat/nori/main/docs/agent-deploy.md
 ```
 
-The agent installs flyctl, has you sign in, and deploys the latest release: [docs/agent-deploy.md](docs/agent-deploy.md).
+The agent installs flyctl, has you sign in, and deploys the latest release ([docs/agent-deploy.md](docs/agent-deploy.md)).
+
+### Run it on your computer
+
+Download the zip for your system from [Releases](https://github.com/ssupawat/nori/releases/latest), unzip it, and run:
+
+```sh
+ADMIN_PASS=change-me ./nori    # admin password: 8+ characters
+```
+
+Open http://localhost:8080, sign in as admin, then import an .xlsx (no file at hand: `GET /api/sample.xlsx` generates one).
+
+### Build from source
+
+```sh
+(cd ui && npm ci && npm run build)   # builds the dashboard (Node 22)
+go build -o nori .
+ADMIN_PASS=change-me ./nori -addr :8080 -data ./data
+```
 
 ## Documentation
 

@@ -61,14 +61,14 @@
 
   /* the stage's examples: a segmented control, the chosen one's story below */
   .stage-wrap{max-width:1260px}
-  .show-pick{text-align:center;margin:0 auto 18px;padding:0 var(--pad)}
-  .show-tabs{display:inline-flex;max-width:100%;background:var(--well);border:1px solid var(--line);border-radius:99px;padding:4px}
-  .show-tabs button{font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-radius:99px;padding:7px 18px;
+  .show-pick{margin:0 0 22px}
+  .show-tabs{display:inline-flex;max-width:100%;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .show-tabs button{font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-radius:8px;padding:7px 18px;
     cursor:pointer;color:var(--muted);white-space:nowrap;transition:color .2s,background-color .2s,box-shadow .2s}
   .show-tabs button:hover{color:var(--ink)}
   .show-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .show-tabs .s{display:none}
-  .show-desc{font-size:14px;color:var(--muted);margin:10px auto 0;max-width:56ch;min-height:1.6em}
+  .show-desc{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:56ch;min-height:1.6em}
   @media (max-width:560px){.show-tabs button{padding:7px 14px}.show-tabs .l{display:none}.show-tabs .s{display:inline}}
   .stage-head{display:flex;justify-content:center;margin-bottom:12px}
 
@@ -100,8 +100,8 @@
   /* messy sheets */
   .tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:8px 10px;background:var(--well);border-bottom:1px solid var(--line)}
   .fname{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:600;margin-right:6px}
-  .tab{font-size:12px;color:var(--muted);padding:2px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line)}
-  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab{font-size:12px;color:var(--muted);padding:2px 10px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+  .tab.on{color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .scroll{overflow-x:auto}
   table.sched{font-size:11.5px;min-width:640px}
   table.sched th,table.sched td{padding:6px 5px;white-space:nowrap}
@@ -120,9 +120,8 @@
   footer.site .label{margin:0 0 6px}
   footer.site a{display:block;color:var(--muted);text-decoration:none;line-height:1.9}
   footer.site a:hover{color:var(--ink)}
-  footer.site .fine{margin-left:auto;color:var(--soft)}
   @media (prefers-reduced-motion:reduce){.dock,.show-tabs button{transition:none}}
-  .hint{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:0;min-height:28px;justify-content:center;max-width:100%}
+  .hint{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0;min-height:28px;justify-content:center;max-width:100%}
   .hint .live{flex:none}
   .hint .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:live 1.6s infinite}
   .hint.yours .live{background:var(--brand,#18181b);animation:none}
@@ -247,16 +246,17 @@
 
   <section id="see">
     <div class="wrap"><h2>The sheet is the backend</h2>
-      <p class="lede">A clinic, a factory, a coffee shop, or yours.</p></div>
-    <div class="wide stage-wrap" id="showcase">
+      <p class="lede">A clinic, a factory, a coffee shop, or yours.</p>
       <div class="show-pick">
-        <div class="show-tabs" role="tablist" aria-label="Example workbooks">
-          <button type="button" role="tab" data-show="clinic" aria-selected="true" data-d="visits, schedule, staff. Calling a patient is one PATCH."><span class="l">Clinic front desk</span><span class="s">Clinic</span></button>
-          <button type="button" role="tab" data-show="factory" aria-selected="false" data-d="work_orders, machines, downtime. A word in a number column gets a 400."><span class="l">Factory shop floor</span><span class="s">Factory</span></button>
-          <button type="button" role="tab" data-show="cafe" aria-selected="false" data-d="menu, orders, stock. Sold out on one till, greyed out on every till."><span class="l">Coffee shop</span><span class="s">Coffee shop</span></button>
+        <div class="show-tabs" role="tablist" aria-label="Example spreadsheets">
+          <button type="button" role="tab" data-show="clinic" aria-selected="true" data-d="Tables: visits, schedule, staff. Calling a patient is one PATCH."><span class="l">Clinic front desk</span><span class="s">Clinic</span></button>
+          <button type="button" role="tab" data-show="factory" aria-selected="false" data-d="Tables: work_orders, machines, downtime. A word in a number column gets a 400."><span class="l">Factory shop floor</span><span class="s">Factory</span></button>
+          <button type="button" role="tab" data-show="cafe" aria-selected="false" data-d="Tables: menu, orders, stock. Sold out on one till, greyed out on every till."><span class="l">Coffee shop</span><span class="s">Coffee shop</span></button>
         </div>
-        <p class="show-desc" id="show-desc">visits, schedule, staff. Calling a patient is one PATCH.</p>
+        <p class="show-desc" id="show-desc">Tables: visits, schedule, staff. Calling a patient is one PATCH.</p>
       </div>
+    </div>
+    <div class="wide stage-wrap" id="showcase">
       <div class="stage-head">
         <p class="hint" id="hint" aria-live="polite"><span class="live"></span><span id="hint-text">Edit a cell, watch the app change</span>
         <button type="button" id="replay" hidden>Replay</button></p>
@@ -316,12 +316,12 @@
   <section id="features">
     <div class="wrap">
       <h2>Everything the sheet was missing</h2>
-      <p class="lede">Run one binary, import a workbook, build your tools on the API.</p>
+      <p class="lede">Import your spreadsheet, then build your tools on the API.</p>
       <div class="cards">
         <div class="card"><span class="label">One binary</span><p>No database to set up. One process over one file, durable on every write.</p></div>
         <div class="card"><span class="label">Import .xlsx</span><p>Every sheet becomes a table. Number and date columns are detected for you.</p></div>
-        <div class="card"><span class="label">Accounts &amp; roles</span><p>A login for everyone on the team: admin, editor or viewer. Revocable keys for scripts.</p></div>
-        <div class="card"><span class="label">REST API</span><p>Filter, sort, page and increment. Your agent gets a key that sees the schema, not the data.</p></div>
+        <div class="card"><span class="label">Accounts &amp; roles</span><p>A login for everyone on the team: admin, editor or viewer. Builder keys for your coding agent.</p></div>
+        <div class="card"><span class="label">REST API</span><p>Filter, sort, page and increment. A builder key sees the schema, never the data.</p></div>
         <div class="card"><span class="label">Audit &amp; backups</span><p>Every write is logged. Scheduled dumps to disk or an S3 bucket.</p></div>
         <div class="card"><span class="label">Your brand</span><p>Your business's name, color and logo on the dashboard and sign-in page.</p></div>
       </div>
@@ -364,11 +364,11 @@
     <div><p class="label">Product</p>
       <a href="https://demo.runnori.com" target="_blank" rel="noopener">Live demo</a>
       <a href="https://github.com/ssupawat/nori#quick-start" target="_blank" rel="noopener">Quick start</a>
-      <a href="https://github.com/ssupawat/nori/blob/main/docs/deploy.md" target="_blank" rel="noopener">Deploy guide</a></div>
+      <a href="https://github.com/ssupawat/nori/blob/main/docs/deploy.md" target="_blank" rel="noopener">Deploy guide</a>
+      <a href="https://github.com/ssupawat/nori/blob/main/docs/agent-deploy.md" target="_blank" rel="noopener">Deploy with your agent</a></div>
     <div><p class="label">Source</p>
       <a href="https://github.com/ssupawat/nori" target="_blank" rel="noopener">GitHub</a>
       <a href="https://opensource.org/license/mit" rel="license">MIT license</a></div>
-    <span class="fine">Open source under MIT</span>
   </div>
 </footer>
 
