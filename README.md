@@ -4,6 +4,8 @@
 
 Run one binary, sign in as admin, import an .xlsx, and every sheet becomes a table with a CRUD API, accounts, and an admin dashboard behind login. One private place for your data, and a stable contract any frontend can be built against. No external database, and every value is a string, same as a spreadsheet cell.
 
+nori is for internal tools: the back office of your own business, used by your team, not apps open to the public.
+
 - **Import becomes API**: typed columns, search, sort, pagination, append imports, .xlsx export
 - **Accounts and keys**: admin dashboard, human sessions, revocable API keys for agents and scripts (admin / editor / viewer / builder)
 - **Audit and backups**: audit trail of every change, scheduled JSON backups, `nori check` / `nori compact` / `nori restore`
