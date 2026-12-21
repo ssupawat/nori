@@ -59,20 +59,17 @@
   h2{font-size:clamp(22px,3vw,28px);margin:0 0 10px}
   .lede{color:var(--muted);margin:0 0 26px;max-width:56ch}
 
-  /* the stage's examples, as numbered stories */
+  /* the stage's examples: a segmented control, the chosen one's story below */
   .stage-wrap{max-width:1260px}
-  .show-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:var(--max);margin:0 auto 18px;
-    padding:0 var(--pad)}
-  .wide .show-tabs{padding:0}
-  .show-tabs button{font:inherit;text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:2px 0 2px 14px;
-    cursor:pointer;color:var(--soft);transition:color .2s,border-color .2s}
-  .show-tabs button:hover{color:var(--muted)}
-  .show-tabs b{display:block;font-size:16px}
-  .show-tabs .d{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px;opacity:0;transition:opacity .25s}
-  .show-tabs button[aria-selected="true"]{border-left-color:var(--ink);color:var(--ink)}
-  .show-tabs button[aria-selected="true"] .d{opacity:1}
-  @media (max-width:720px){.show-tabs{grid-template-columns:1fr;gap:10px}.show-tabs .d{display:none}
-    .show-tabs button[aria-selected="true"] .d{display:block}}
+  .show-pick{text-align:center;margin:0 auto 18px;padding:0 var(--pad)}
+  .show-tabs{display:inline-flex;max-width:100%;background:var(--well);border:1px solid var(--line);border-radius:99px;padding:4px}
+  .show-tabs button{font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-radius:99px;padding:7px 18px;
+    cursor:pointer;color:var(--muted);white-space:nowrap;transition:color .2s,background-color .2s,box-shadow .2s}
+  .show-tabs button:hover{color:var(--ink)}
+  .show-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .show-tabs .s{display:none}
+  .show-desc{font-size:14px;color:var(--muted);margin:10px auto 0;max-width:56ch;min-height:1.6em}
+  @media (max-width:560px){.show-tabs button{padding:7px 14px}.show-tabs .l{display:none}.show-tabs .s{display:inline}}
   .stage-head{display:flex;justify-content:center;margin-bottom:12px}
 
   /* why */
@@ -124,7 +121,7 @@
   footer.site a{display:block;color:var(--muted);text-decoration:none;line-height:1.9}
   footer.site a:hover{color:var(--ink)}
   footer.site .fine{margin-left:auto;color:var(--soft)}
-  @media (prefers-reduced-motion:reduce){.dock,.show-tabs button,.show-tabs .d{transition:none}}
+  @media (prefers-reduced-motion:reduce){.dock,.show-tabs button{transition:none}}
   .hint{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:0;min-height:28px;justify-content:center;max-width:100%}
   .hint .live{flex:none}
   .hint .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:live 1.6s infinite}
@@ -252,10 +249,13 @@
     <div class="wrap"><h2>The sheet is the backend</h2>
       <p class="lede">A clinic, a factory, a coffee shop, or yours.</p></div>
     <div class="wide stage-wrap" id="showcase">
-      <div class="show-tabs" role="tablist" aria-label="Example workbooks">
-        <button type="button" role="tab" data-show="clinic" aria-selected="true"><b>Clinic front desk</b><span class="d">visits, schedule, staff. Calling a patient is one PATCH.</span></button>
-        <button type="button" role="tab" data-show="factory" aria-selected="false"><b>Factory shop floor</b><span class="d">work_orders, machines, downtime. A word in a number column gets a 400.</span></button>
-        <button type="button" role="tab" data-show="cafe" aria-selected="false"><b>Coffee shop</b><span class="d">menu, orders, stock. Sold out on one till, greyed out on every till.</span></button>
+      <div class="show-pick">
+        <div class="show-tabs" role="tablist" aria-label="Example workbooks">
+          <button type="button" role="tab" data-show="clinic" aria-selected="true" data-d="visits, schedule, staff. Calling a patient is one PATCH."><span class="l">Clinic front desk</span><span class="s">Clinic</span></button>
+          <button type="button" role="tab" data-show="factory" aria-selected="false" data-d="work_orders, machines, downtime. A word in a number column gets a 400."><span class="l">Factory shop floor</span><span class="s">Factory</span></button>
+          <button type="button" role="tab" data-show="cafe" aria-selected="false" data-d="menu, orders, stock. Sold out on one till, greyed out on every till."><span class="l">Coffee shop</span><span class="s">Coffee shop</span></button>
+        </div>
+        <p class="show-desc" id="show-desc">visits, schedule, staff. Calling a patient is one PATCH.</p>
       </div>
       <div class="stage-head">
         <p class="hint" id="hint" aria-live="polite"><span class="live"></span><span id="hint-text">Edit a cell, watch the app change</span>
@@ -667,7 +667,8 @@
     $("tbl-name").textContent=cur.table;
     $("tbl-from").textContent="from "+cur.file+" \u00b7 nori dashboard";
     $("app-url").textContent=cur.url;
-    document.querySelectorAll(".show-tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.show===k));});
+    document.querySelectorAll(".show-tabs button").forEach(function(b){
+      var on=b.dataset.show===k;b.setAttribute("aria-selected",String(on));if(on)$("show-desc").textContent=b.dataset.d;});
     lastErr={};
     drawGrid();showList();drawApp();
   }
