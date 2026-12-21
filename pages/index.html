@@ -65,14 +65,14 @@
   /* the stage's examples: a segmented control, the chosen one's story below */
   .stage-wrap{max-width:1260px}
   .show-pick{margin:0 0 22px}
-  .show-tabs{display:inline-flex;max-width:100%;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .show-tabs{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .show-tabs::-webkit-scrollbar{display:none}
   .show-tabs button{font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-radius:8px;padding:7px 18px;
     cursor:pointer;color:var(--muted);white-space:nowrap;transition:color .2s,background-color .2s,box-shadow .2s}
   .show-tabs button:hover{color:var(--ink)}
   .show-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .show-tabs .s{display:none}
   .show-desc{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:56ch;min-height:1.6em}
-  @media (max-width:560px){.show-tabs button{padding:7px 14px}.show-tabs .l{display:none}.show-tabs .s{display:inline}}
+  @media (max-width:560px){.show-tabs button{padding:7px 14px}}
   .stage-head{display:flex;justify-content:center;margin-bottom:12px}
 
   /* why */
@@ -217,6 +217,7 @@
   .kp span{font-size:10.5px;color:var(--muted)}
   .tiles2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
   .catl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 2px}
+  .tl.free{border-color:#86efac;background:#f0fdf4}
   .tl{border:1px solid #e4e4e7;border-radius:8px;padding:7px 8px;background:#fff;display:grid;gap:1px}
   .tl b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tl span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
@@ -267,11 +268,7 @@
     <div class="wrap see-head">
       <p class="lede">A clinic, a factory, a coffee shop, or yours.</p>
       <div class="show-pick">
-        <div class="show-tabs" role="tablist" aria-label="Example spreadsheets">
-          <button type="button" role="tab" data-show="clinic" aria-selected="true" data-d="Tables: visits, schedule, staff. Calling a patient is one PATCH."><span class="l">Clinic front desk</span><span class="s">Clinic</span></button>
-          <button type="button" role="tab" data-show="factory" aria-selected="false" data-d="Tables: work_orders, machines, downtime. A word in a number column gets a 400."><span class="l">Factory shop floor</span><span class="s">Factory</span></button>
-          <button type="button" role="tab" data-show="cafe" aria-selected="false" data-d="Tables: menu, orders, stock. Sold out on one till, greyed out on every till."><span class="l">Coffee shop</span><span class="s">Coffee shop</span></button>
-        </div>
+        <div class="show-tabs" role="tablist" aria-label="Example spreadsheets" id="show-tabs"></div>
         <p class="show-desc" id="show-desc">Tables: visits, schedule, staff. Calling a patient is one PATCH.</p>
       </div>
     </div>
@@ -428,18 +425,21 @@
   }
   var COLORS={waiting:"#b45309",seen:"#2563eb",done:"#15803d",running:"#15803d",planned:"#71717a"};
 
+  // Every example is data: a sheet, the edits autoplay makes, and which
+  // ready-made app (board, tiles) draws it. Adding one costs nothing else.
   var D={
-    clinic:{file:"clinic.xlsx",table:"visits",url:"your-clinic.example",
-      text:"Calling a patient is one PATCH.",
+    clinic:{name:"Clinic",file:"clinic.xlsx",table:"visits",url:"your-clinic.example",
+      tables:"visits, schedule, staff",text:"Calling a patient is one PATCH.",
       cols:[{n:"queue",num:1},{n:"patient"},{n:"reason"},{n:"nurse"},{n:"status",opts:["waiting","seen","done"]}],
       rows:[["101","patient-001","prescription","Mali","seen"],["102","patient-002","follow-up","Kanya","waiting"],
             ["103","patient-003","follow-up","Somchai","seen"],["104","patient-004","checkup","Nok","done"],
             ["105","patient-005","checkup","Kanya","waiting"],["106","patient-006","prescription","Anan","done"],
             ["107","patient-007","vaccination","Pranee","waiting"],["108","patient-008","lab results","Mali","waiting"]],
       script:[[1,4,"seen"],[4,4,"seen"],[0,4,"done"],[7,1,"Khun Somsri"],[6,4,"seen"]],
-      app:clinicApp},
-    factory:{file:"factory.xlsx",table:"work_orders",url:"your-factory.example",
-      text:"A word in a number column gets a 400.",
+      app:boardApp({title:"Clinic front desk",btn:"Call next",by:"status",big:"queue",t:"patient",
+        meta:function(r){return r.reason+" \u00b7 "+r.nurse;}})},
+    factory:{name:"Factory",file:"factory.xlsx",table:"work_orders",url:"your-factory.example",
+      tables:"work_orders, machines, downtime",text:"A word in a number column gets a 400.",
       cols:[{n:"wo"},{n:"product"},{n:"line"},{n:"qty_target",num:1},{n:"qty_done",num:1},{n:"status",opts:["planned","running","done"]}],
       rows:[["WO-003","Bushing 30","Line A","200","40","running"],["WO-004","Shaft 12mm","Line A","800","560","running"],
             ["WO-005","Gear 24T","Line A","200","0","planned"],["WO-009","Hinge plate","Line B","800","80","running"],
@@ -447,22 +447,68 @@
             ["WO-015","Cable tie 200","Line C","200","140","running"],["WO-016","Housing cap","Line C","200","80","running"]],
       script:[[0,4,"150"],[3,4,"lots"],[3,4,"1,040"],[3,3,"1200"],[2,5,"running"],[6,4,"200"],[6,5,"done"]],
       app:factoryApp},
-    cafe:{file:"cafe.xlsx",table:"menu",url:"your-cafe.example",
-      text:"Sold out on one till, greyed out on every till.",
+    cafe:{name:"Coffee shop",file:"cafe.xlsx",table:"menu",url:"your-cafe.example",
+      tables:"menu, orders, stock",text:"Sold out on one till, greyed out on every till.",
       cols:[{n:"item"},{n:"category"},{n:"price",num:1},{n:"available",opts:["yes","no"]}],
       rows:[["Espresso","coffee","55","yes"],["Latte","coffee","70","yes"],["Cappuccino","coffee","70","yes"],
             ["Mocha","coffee","80","yes"],["Thai iced tea","tea","60","yes"],["Matcha latte","tea","85","yes"],
             ["Croissant","bakery","65","yes"],["Banana cake","bakery","55","no"]],
       script:[[3,3,"no"],[1,2,"75"],[7,3,"yes"],[4,0,"Thai iced tea XL"],[4,2,"75"]],
-      app:cafeApp}
+      app:tilesApp({title:"Coffee counter",group:"category",name:"item",
+        btn:function(rows){return rows.filter(function(r){return r.available==="yes";}).length+" on the menu";},
+        out:function(r){return r.available!=="yes";},
+        sub:function(r){return r.available==="yes"?"\u0e3f"+r.price:"sold out";}})},
+    salon:{name:"Salon",file:"salon.xlsx",table:"bookings",url:"your-salon.example",
+      tables:"bookings, services, stylists",text:"A booking changes lanes the moment the sheet does.",
+      cols:[{n:"time"},{n:"client"},{n:"service"},{n:"stylist"},{n:"status",opts:["booked","in chair","done"]}],
+      rows:[["10:00","Ploy","haircut","Nim","done"],["10:30","Mint","color","Joy","in chair"],
+            ["11:00","Fah","haircut","Nim","in chair"],["11:30","Beam","treatment","Joy","booked"],
+            ["13:00","Praew","haircut","Nim","booked"],["13:30","Kwan","nails","Ann","booked"],
+            ["14:00","June","color","Joy","booked"],["15:00","Bow","nails","Ann","booked"]],
+      script:[[1,4,"done"],[3,4,"in chair"],[4,3,"Joy"],[5,4,"in chair"]],
+      app:boardApp({title:"Today's chairs",btn:"New booking",by:"status",big:"time",t:"client",
+        meta:function(r){return r.service+" \u00b7 "+r.stylist;}})},
+    repair:{name:"Repair shop",file:"repair.xlsx",table:"jobs",url:"your-repair.example",
+      tables:"jobs, parts, customers",text:"The counter knows a phone is ready before the customer calls.",
+      cols:[{n:"ticket"},{n:"device"},{n:"problem"},{n:"tech"},{n:"status",opts:["received","repairing","ready"]}],
+      rows:[["R-201","iPhone 13","screen","Ton","ready"],["R-202","Galaxy A54","battery","Ton","repairing"],
+            ["R-203","iPad 9","charging port","Bank","repairing"],["R-204","Redmi Note 12","screen","Bank","received"],
+            ["R-205","iPhone 11","battery","Ton","received"],["R-206","OPPO A78","speaker","Bank","received"],
+            ["R-207","MacBook Air","keyboard","Ton","repairing"],["R-208","Vivo Y36","screen","Bank","ready"]],
+      script:[[1,4,"ready"],[3,4,"repairing"],[5,3,"Ton"],[4,4,"repairing"]],
+      app:boardApp({title:"Repair counter",btn:"New ticket",by:"status",big:"ticket",t:"device",
+        meta:function(r){return r.problem+" \u00b7 "+r.tech;}})},
+    rooms:{name:"Rentals",file:"rooms.xlsx",table:"rooms",url:"your-rooms.example",
+      tables:"rooms, tenants, payments",text:"Mark a room vacant and it is on the listing page.",
+      cols:[{n:"room"},{n:"floor"},{n:"tenant"},{n:"rent",num:1},{n:"status",opts:["occupied","vacant"]}],
+      rows:[["201","floor 2","Nok","4500","occupied"],["202","floor 2","","4500","vacant"],
+            ["203","floor 2","Arm","4800","occupied"],["204","floor 2","Tee","4800","occupied"],
+            ["301","floor 3","Ice","5200","occupied"],["302","floor 3","","5200","vacant"],
+            ["303","floor 3","May","5500","occupied"],["304","floor 3","Pop","5500","occupied"]],
+      script:[[1,4,"occupied"],[1,2,"Kim"],[6,4,"vacant"],[6,2,""],[5,3,"5,000"]],
+      app:tilesApp({title:"Rooms for rent",group:"floor",name:"room",
+        btn:function(rows){return rows.filter(function(r){return r.status==="vacant";}).length+" free";},
+        out:function(){return false;},free:function(r){return r.status==="vacant";},
+        sub:function(r){return r.status==="vacant"?"\u0e3f"+Number(r.rent).toLocaleString("en-US")+"/mo":r.tenant||"taken";}})},
+    shop:{name:"Online shop",file:"orders.xlsx",table:"orders",url:"your-shop.example",
+      tables:"orders, products, customers",text:"Packed on one phone, shipped on every phone.",
+      cols:[{n:"order"},{n:"customer"},{n:"items",num:1},{n:"total",num:1},{n:"status",opts:["packing","shipped","delivered"]}],
+      rows:[["#1041","Nam","2","590","delivered"],["#1042","Jib","1","290","shipped"],
+            ["#1043","Fon","3","870","shipped"],["#1044","Oat","1","290","packing"],
+            ["#1045","Pim","2","580","packing"],["#1046","Golf","4","1160","packing"],
+            ["#1047","Toey","1","350","packing"],["#1048","Gift","2","640","packing"]],
+      script:[[3,4,"shipped"],[1,4,"delivered"],[5,4,"shipped"],[6,2,"2"]],
+      app:boardApp({title:"Orders today",btn:"Print labels",by:"status",big:"order",t:"customer",
+        meta:function(r){return r.items+(r.items==="1"?" item":" items")+" \u00b7 \u0e3f"+Number(r.total).toLocaleString("en-US");}})}
   };
+  var ORDER=Object.keys(D);
   Object.keys(D).forEach(function(k){
     var d=D[k];
     d.init=d.rows.map(function(r){return r.slice();});
     d.ids=d.rows.map(function(r,i){return rid(k+i);});
   });
 
-  var key="clinic",cur=D.clinic,userTook=false,token=0,timers=[];
+  var key="clinic",cur=D.clinic,userTook=false,token=0,timers=[],visible=false;
   function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t;}
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 
@@ -596,22 +642,46 @@
   function appHead(title,tag,btn){
     var a=h("div","ah");a.append(h("b",null,title),h("span","tag",tag));if(btn)a.append(h("span","btnp",btn));return a;
   }
-  function clinicApp(rows){
-    var f=document.createDocumentFragment();
-    f.append(appHead("Clinic front desk","built on nori","Call next"));
-    var g=h("div","cols3");
-    ["waiting","seen","done"].forEach(function(st){
-      var list=rows.filter(function(r){return r.status===st;}).sort(function(a,b){return a.queue-b.queue;});
-      var lane=h("div","lane2"),hd=h("h4"),dot=h("span","dot2");dot.style.background=COLORS[st];
-      hd.append(dot,document.createTextNode(st+" "),h("small",null,String(list.length)));lane.append(hd);
-      list.forEach(function(r){
-        var c=h("div","crd");c.dataset.k=r.id;
-        c.append(h("span","big",r.queue),h("span","t",r.patient),h("span","m2",r.reason+" \u00b7 "+r.nurse));
-        lane.append(c);
+  var LANE=["#b45309","#2563eb","#15803d"];
+  // a board: one lane per value of an options column, a card per row
+  function boardApp(o){
+    return function(rows){
+      var f=document.createDocumentFragment(),opts;
+      cur.cols.forEach(function(c){if(c.n===o.by)opts=c.opts;});
+      f.append(appHead(o.title,"built on nori",o.btn));
+      var g=h("div","cols3");
+      opts.forEach(function(st,i){
+        var list=rows.filter(function(r){return r[o.by]===st;})
+          .sort(function(a,b){return String(a[o.big]).localeCompare(String(b[o.big]),"en",{numeric:true});});
+        var lane=h("div","lane2"),hd=h("h4"),dot=h("span","dot2");dot.style.background=COLORS[st]||LANE[i%3];
+        hd.append(dot,document.createTextNode(st+" "),h("small",null,String(list.length)));lane.append(hd);
+        list.forEach(function(r){
+          var c=h("div","crd");c.dataset.k=r.id;
+          c.append(h("span","big",r[o.big]),h("span","t",r[o.t]),h("span","m2",o.meta(r)));
+          lane.append(c);
+        });
+        g.append(lane);
       });
-      g.append(lane);
-    });
-    f.append(g);return f;
+      f.append(g);return f;
+    };
+  }
+  // tiles: grouped, a tile per row, greyed out when out(row)
+  function tilesApp(o){
+    return function(rows){
+      var f=document.createDocumentFragment();
+      f.append(appHead(o.title,"built on nori",o.btn(rows)));
+      var groups=[];rows.forEach(function(r){if(groups.indexOf(r[o.group])<0)groups.push(r[o.group]);});
+      groups.forEach(function(gr){
+        f.append(h("div","catl",gr));
+        var g=h("div","tiles2");
+        rows.filter(function(r){return r[o.group]===gr;}).forEach(function(r){
+          var t=h("div","tl"+(o.out(r)?" out":"")+(o.free&&o.free(r)?" free":""));t.dataset.k=r.id;
+          t.append(h("b",null,r[o.name]),h("span",null,o.sub(r)));g.append(t);
+        });
+        f.append(g);
+      });
+      return f;
+    };
   }
   function factoryApp(rows){
     var f=document.createDocumentFragment();
@@ -639,23 +709,6 @@
     });
     f.append(g);return f;
   }
-  function cafeApp(rows){
-    var f=document.createDocumentFragment();
-    var open=rows.filter(function(r){return r.available==="yes";}).length;
-    f.append(appHead("Coffee counter","built on nori",open+" on the menu"));
-    var cats=[];rows.forEach(function(r){if(cats.indexOf(r.category)<0)cats.push(r.category);});
-    cats.forEach(function(c){
-      f.append(h("div","catl",c));
-      var g=h("div","tiles2");
-      rows.filter(function(r){return r.category===c;}).forEach(function(r){
-        var out=r.available!=="yes",t=h("div","tl"+(out?" out":""));t.dataset.k=r.id;
-        t.append(h("b",null,r.item),h("span",null,out?"sold out":"\u0e3f"+r.price));g.append(t);
-      });
-      f.append(g);
-    });
-    return f;
-  }
-
   // ---- autoplay until the visitor takes over ----
   function hint(text,yours){
     $("hint-text").textContent=text;$("hint").classList.toggle("yours",!!yours);
@@ -698,7 +751,7 @@
       },t);
       t+=(cur.cols[c].opts?2300:2600+v.length*55);
     });
-    later(function(){if(my===token){userTook=true;hint("Your turn: try a word in a number column.",true);}},t);
+    later(function(){if(my===token)go(ORDER[(ORDER.indexOf(key)+1)%ORDER.length]);},t+1400);
   }
   function reset(k){
     D[k].rows=D[k].init.map(function(r){return r.slice();});lastErr={};
@@ -709,29 +762,35 @@
     $("tbl-from").textContent="from "+cur.file+" \u00b7 nori dashboard";
     $("app-url").textContent=cur.url;
     document.querySelectorAll(".show-tabs button").forEach(function(b){
-      var on=b.dataset.show===k;b.setAttribute("aria-selected",String(on));if(on)$("show-desc").textContent=b.dataset.d;});
+      var on=b.dataset.show===k;b.setAttribute("aria-selected",String(on));
+      if(on){var bar=$("show-tabs"),x=b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2;
+        bar.scrollTo({left:Math.max(0,x),behavior:reduce?"auto":"smooth"});}
+    });
+    $("show-desc").textContent="Tables: "+cur.tables+". "+cur.text;
     lastErr={};
     drawGrid();showList();drawApp();
   }
-  document.querySelectorAll(".show-tabs button").forEach(function(b){
+  // play an example from the start; autoplay keeps sliding until the visitor edits
+  function go(k){token++;clearTimers();reset(k);select(k);if(!userTook&&visible)play();}
+  ORDER.forEach(function(k){
+    var b=h("button",null,D[k].name);b.type="button";b.setAttribute("role","tab");b.dataset.show=k;
     b.addEventListener("click",function(){
-      var k=b.dataset.show;if(k===key)return;
-      token++;clearTimers();
-      if(!started[k]){started[k]=1;userTook=false;reset(k);select(k);play();}
-      else{select(k);hint("Your turn: try a word in a number column.",true);}
+      if(k===key&&!userTook)return;
+      if(userTook){reset(k);select(k);token++;clearTimers();hint("Your turn: try a word in a number column.",true);}
+      else go(k);
     });
+    $("show-tabs").append(b);
   });
-  $("replay").addEventListener("click",function(){userTook=false;reset(key);select(key);play();});
+  $("replay").addEventListener("click",function(){userTook=false;go(key);});
   $("stage").addEventListener("pointerdown",function(e){if(e.isTrusted&&e.target.closest(".grid"))takeOver();});
 
-  var started={clinic:1};
   select("clinic");
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){
-      if(es.some(function(e){return e.isIntersecting;})){io.disconnect();later(play,400);}
+      if(es.some(function(e){return e.isIntersecting;})){io.disconnect();visible=true;later(play,400);}
     },{threshold:0.35});
     io.observe($("stage"));
-  }else play();
+  }else{visible=true;play();}
 })();
 function hexToHsl(hex){
   var v=parseInt(hex.slice(1),16),r=((v>>16)&255)/255,g=((v>>8)&255)/255,b=(v&255)/255;
