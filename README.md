@@ -12,9 +12,11 @@ nori is for internal tools: the back office of your own business, used by your t
 
 ## Quick start
 
+nori runs on a server your team can reach from anywhere, so start there.
+
 ### Deploy with your agent
 
-To put nori online, paste this into Claude Code, Cursor or Codex:
+Paste this into Claude Code, Cursor or Codex:
 
 ```
 Deploy nori to Fly.io for me by following https://raw.githubusercontent.com/ssupawat/nori/main/docs/agent-deploy.md
@@ -22,27 +24,26 @@ Deploy nori to Fly.io for me by following https://raw.githubusercontent.com/ssup
 
 The agent installs flyctl, has you sign in, and deploys the latest release ([docs/agent-deploy.md](docs/agent-deploy.md)).
 
-### Run it on your computer
+### Deploy it yourself
 
-Download the zip for your system from [Releases](https://github.com/ssupawat/nori/releases/latest), unzip it, and run:
+Follow [docs/deploy.md](docs/deploy.md): the same steps on Fly.io, plus what to know for any other host with a disk.
 
-```sh
-ADMIN_PASS=change-me ./nori    # admin password: 8+ characters
-```
-
-Open http://localhost:8080, sign in as admin, then import an .xlsx (no file at hand: `GET /api/sample.xlsx` generates one).
-
-### Build from source
-
-```sh
-(cd ui && npm ci && npm run build)   # builds the dashboard (Node 22)
-go build -o nori .
-ADMIN_PASS=change-me ./nori -addr :8080 -data ./data
-```
+Then open your server's address, sign in as admin, and import an .xlsx (no file at hand: the dashboard offers a sample).
 
 ## Documentation
 
 - [docs/api.md](docs/api.md): the whole API, endpoints, auth and roles, column types, import format
+- [docs/agent-deploy.md](docs/agent-deploy.md): the deploy steps a coding agent follows
 - [docs/deploy.md](docs/deploy.md): deploying (Fly.io and anywhere else), day-2 operations, backups
 - [docs/configuration.md](docs/configuration.md): flags, subcommands, white labeling, limits, performance model
 - [ARCHITECTURE.md](ARCHITECTURE.md): the core ideas
+
+## Building from source
+
+To work on nori itself:
+
+```sh
+(cd ui && npm ci && npm run build)   # builds the dashboard (Node 22)
+go build -o nori .
+ADMIN_PASS=change-me ./nori -addr :8080 -data ./data   # admin password: 8+ characters
+```

@@ -64,7 +64,7 @@ flowchart LR
   adds typed paths for the tables that exist then
   (`internal/api/openapi.go`, `internal/api/openapi_tables.go`).
 - **Stated limits.** 200,000 rows, 256 columns, 64MB imports, stated in
-  /api/usage, the dashboard, llms.txt and README. Raising one means
+  /api/usage, the dashboard, llms.txt and docs/configuration.md. Raising one means
   updating every place it is stated (`internal/store/types.go`).
 - **Humans get sessions, machines get keys.** Login damps guesses and
   never locks anyone out. The dashboard is admin-only (so is anything

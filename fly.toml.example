@@ -14,6 +14,12 @@ kill_timeout = 60
   # Offsite copies (docs/deploy.md); keys and passphrase via fly secrets set.
   # NORI_BACKUP_REMOTE = "s3://nori-backups?prefix=prod/&endpoint=https://<account>.r2.cloudflarestorage.com&region=auto&use_path_style=true"
 
+# 1 GB, matching GOMEMLIMIT above: raise both together.
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
+
 [mounts]
   source = "nori_data"
   destination = "/data"

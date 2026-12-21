@@ -21,6 +21,7 @@ Every flag has an environment-variable twin where one makes sense; nothing else 
 | `-pprof` | off | - |
 | `-trace` | off | - |
 | `-trust-proxy` | off | - |
+| `-rate-limit` (requests per visitor per minute, `0` = off) | `240` | `RATE_LIMIT` |
 
 First run creates the admin account (`admin` / value of `ADMIN_PASS`, at least 8 characters, required: without it nori exits with an error instead of guessing). `nori -version` prints the build version.
 
@@ -33,7 +34,11 @@ Subcommands that operate on a data dir (the `-data` flag is inherited from the g
 - `nori restore`: rebuild a data dir from a dump (see [deploy.md](deploy.md)): a local file, or `-dump latest` or a name from the bucket. Dumps from older nori versions are rejected; regenerate them with the current binary.
 - `nori backups`: list the bucket's dumps, newest first.
 
-The data directory holds one bbolt file (`data.db`) with everything (tables, column metadata, settings, users, sessions, audit trail) and nothing else. Copy the whole directory (while nori is stopped) to move an instance.
+The data directory holds one bbolt file (`data.db`) with everything (tables, column metadata, settings, users, sessions, audit trail) and nothing else. Copy the whole directory (while nori is stopped) to move an instance. Backups, which are safe while it runs, have their own section in [deploy.md](deploy.md#backups).
+
+## Rate limit
+
+Every API request counts against a per-visitor budget, 240 a minute by default; past it the answer is `429` with `Retry-After: 60`. `/api/health` is exempt. A visitor is a client IP (see `-trust-proxy` in [api.md](api.md#humans-vs-machines)), so a whole office behind one router shares one budget: a wall screen polling every few seconds plus a team at work can reach it. Raise it with `-rate-limit` (or `RATE_LIMIT`), or set `0` to turn it off.
 
 ## White labeling
 
@@ -48,8 +53,6 @@ ADMIN_PASS=change-me ./nori \
 The logo mark is deterministic generative art seeded from the brand name (set `-brand-logo-url` to use your own image instead), and the accent color drives the primary buttons via `GET /api/branding` (public). With no flags, everything stays plain nori.
 
 Branding is also editable in the dashboard (admin, **Settings**): it stores an override in the database via `PATCH /api/branding` that wins over the flags and survives restarts; `DELETE /api/branding` (or the Reset button) reverts to the startup flags.
-
-Data lives in a single embedded database under `-data` (clover/BoltDB). Backups have their own section in [deploy.md](deploy.md). A raw directory copy is only safe while the server is stopped.
 
 ## Limits
 
@@ -66,4 +69,20 @@ Limits are plain package vars (`store.MaxTableRows`, `store.MaxTableCols`, `stor
 
 ## Performance model
 
-Reads are served from an in-memory decoded-row cache that single-row writes keep in sync in place (no rebuild after a write). The cache is a shared budget across tables (400,000 rows or 200 MB total, whichever fills first, checked on every load and insert); past either limit the largest cached table drops back to per-request scans. Imports and exports stream: a 200,000-row file is parsed and written in pages, so memory stays flat regardless of table size. Measured on a Fly.io shared-cpu-1x instance (1 GB, Singapore) with a full 200,000-row table, end to end: page reads ~120-140 ms, sorted pages p95 ~240 ms, full-table substring search p50 ~125 ms, a 200,000-row import ~110 s, a full export under 8 s. A 6-hour sustained write-and-search run completed with zero failed requests and no growth in the data file (~219 MB; deleted rows reuse freed pages). Writes are committed with fsync by the storage engine (single-digit ms on a local disk, more on network volumes). Best suited to read-heavy workloads with tables up to ~200k rows; a 1 GB instance is the supported size for a full-cap table at typical widths. One caveat from load testing: at the absolute ceiling (200,000 rows × 256 columns) the table itself is only ~1.8 GB on disk, but reading or checking it decodes the whole table into ~8-10 GB of RAM (dumps stream row by row instead). Build such max-width tables, but browse them on a 16 GB machine.
+- **Reads come from memory.** An in-memory decoded-row cache serves reads, and single-row writes update it in place (no rebuild after a write).
+- **The cache has one budget for all tables:** 400,000 rows or 200 MB, whichever fills first, checked on every load and insert. Past it, the largest cached table drops back to per-request scans.
+- **Imports and exports stream.** A 200,000-row file is parsed and written in pages, so memory stays flat whatever the table size.
+- **Writes are durable.** Each is committed with fsync by the storage engine: single-digit ms on a local disk, more on network volumes.
+- **Best suited** to read-heavy workloads with tables up to ~200k rows. A 1 GB instance is the supported size for a full-cap table at typical widths; for the absolute ceiling see [deploy.md](deploy.md#at-the-ceiling).
+
+Measured on a Fly.io shared-cpu-1x instance (1 GB, Singapore) with a full 200,000-row table, end to end:
+
+| Operation | Time |
+|---|---|
+| Page read | ~120-140 ms |
+| Sorted page | p95 ~240 ms |
+| Full-table substring search | p50 ~125 ms |
+| 200,000-row import | ~110 s |
+| Full export | under 8 s |
+
+A 6-hour sustained write-and-search run completed with zero failed requests and no growth in the data file (~219 MB; deleted rows reuse freed pages).

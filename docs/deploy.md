@@ -4,27 +4,34 @@ nori is one process over one file, so any host that hands you a disk works.
 
 ## Fly.io
 
-Letting a coding agent do it: [agent-deploy.md](agent-deploy.md) walks it through these same steps against the latest release.
+Letting a coding agent do it: [agent-deploy.md](agent-deploy.md) walks it through these same steps.
 
 ```sh
-fly launch --no-deploy                              # reads fly.toml
-fly volumes create nori_data --size 3 --region sin  # same region as the app
-fly secrets set ADMIN_PASS=...                      # required on first boot, 8+ characters
-fly deploy --dockerfile Dockerfile.flyio --build-arg NORI_VERSION=v0.1.0-rc.1
+TAG=$(curl -fsSL https://api.github.com/repos/ssupawat/nori/releases/latest | grep -m1 '"tag_name"' | cut -d '"' -f4)
+cp fly.toml.example fly.toml                        # then set app and primary_region in it
+fly apps create <app>
+fly volumes create nori_data --size 1 --region sin -a <app> -y   # same region as the app
+fly secrets set ADMIN_PASS=... -a <app> --stage     # required on first boot, 8+ characters
+fly deploy --dockerfile Dockerfile.flyio --build-arg NORI_VERSION=$TAG --ha=false
 ```
 
-`Dockerfile.flyio` downloads the release zip and checksum-verifies it, so
-Fly's builder needs no Go or Node toolchain: a new version is a new
-`NORI_VERSION`. arm64 machines add `--build-arg NORI_ARCH=arm64`. Plain
-`Dockerfile` builds from source for hosts without releases.
+- **The image.** `Dockerfile.flyio` downloads the release zip for `NORI_VERSION` (required) and checksum-verifies it, so Fly's builder needs no Go or Node toolchain: upgrading is the same deploy with a newer tag. arm64 machines add `--build-arg NORI_ARCH=arm64`. The plain `Dockerfile` builds from source for hosts without releases.
+- **One machine, always.** Deploy with `--ha=false`. Two machines cannot share a volume; nori is single-node by design, and needing a cluster is the migration signal.
+- **Memory.** `fly.toml.example` gives the machine 1 GB, which `GOMEMLIMIT` in the same file assumes. The row cache holds about 0.9 KB per row; for bigger tables raise both together.
+- **The volume** mounts at `/data` and holds the data file and the dumps (`-data /data/nori -backup-dir /data/backups`), so losing the volume loses both; see [Offsite copies](#offsite-copies).
+- **Size the volume, not the schedule.** Dumps are full copies and `-backup-keep` (default 7) trims the oldest, so backup space stays at 7 dumps however often they run. 1 GB fits a typical business for years; `fly volumes extend` grows it later.
+- **Every deploy backs up too.** Stopping the server (deploy included) writes a shutdown dump to the volume before the old machine goes away, and uploads it when offsite copies are set. `kill_timeout = 60` in `fly.toml.example` gives it time.
 
-The volume mounts at `/data`; the data file and the dumps share it (`-data /data/nori -backup-dir /data/backups`), so losing the volume loses both; see [Offsite copies](#offsite-copies). Three things to know:
+To try the image locally, podman builds and runs it the same way: `podman build -f Dockerfile.flyio --build-arg NORI_VERSION=$TAG -t nori . && podman run --rm -v ./data:/data -p 8080:8080 -e ADMIN_PASS=change-me nori`.
 
-- **One machine, always.** Two machines cannot share a volume; nori is single-node by design, and needing a cluster is the migration signal.
-- **Size the volume, not the schedule.** Dumps are full copies and `-backup-keep` (default 7) trims the oldest, so backup space stays at 7 dumps no matter how often they run. Verified at the ceiling (200k rows × 256 columns, 2026-10): the table itself is ~1.8 GB on disk, so disk was never the constraint. Memory is. Reads and `nori check` of a max-width table decode the whole table in RAM (~8-10 GB), which exceeds the 1 GB tier; keep max-width tables to a few thousand rows on small instances, or run wide workloads on a machine with 16 GB. Dumps stream row by row and don't hold the table in memory. For realistic widths the numbers from [configuration.md](configuration.md) apply.
-- **Every deploy backs up too.** Stopping the server (deploy included) writes a shutdown dump to the volume before the old machine goes away. With offsite copies it is uploaded too; `kill_timeout = 60` in `fly.toml.example` gives it time.
+### At the ceiling
 
-Scale memory to your data: the row cache holds about 0.9 KB per row, so large tables want RAM (`fly scale memory 1024`). To try the image locally, podman builds and runs it the same way: `podman build -f Dockerfile.flyio --build-arg NORI_VERSION=v0.1.0-rc.1 -t nori . && podman run --rm -v ./data:/data -p 8080:8080 nori`.
+Verified at the limits (200,000 rows × 256 columns, 2026-10):
+
+- Disk is never the constraint: the table is about 1.8 GB on disk.
+- Memory is. Reading or running `nori check` on a max-width table decodes it whole, about 8-10 GB of RAM, past the 1 GB tier.
+- So keep max-width tables to a few thousand rows on small machines, or run wide workloads on 16 GB. Dumps stream row by row and never hold the table in memory.
+- For realistic widths, the numbers in [configuration.md](configuration.md#performance-model) apply.
 
 The dashboard is admin-only; editor and viewer accounts are API identities for the frontends you build (see [api.md](api.md)).
 
@@ -47,7 +54,7 @@ The dashboard is admin-only; editor and viewer accounts are API identities for t
 bbolt never shrinks; after heavy deletes the file stays at its high-water mark, and `nori compact` reclaims it. On a normal host that is stop, run, start. On Fly the server is a machine attached to a volume, so the compact runs on a temporary machine against the same volume. Budget a few minutes of downtime and pick a moment when nobody is editing.
 
 ```sh
-APP=<app-name>                                  # the machine RAM this tier runs, e.g. 1024
+APP=<app-name>
 
 fly machines list -a $APP    # machine id, state, volume id
 fly volumes list -a $APP     # confirm the volume id
@@ -66,17 +73,16 @@ fly machines run registry.fly.io/$APP:<deployment-ref> \
 fly machines list -a $APP                           # get the one-off id
 fly machine destroy <one-off-id> -a $APP --force
 
-# bring the server back and restore its shape
-fly deploy -a $APP --dockerfile Dockerfile.flyio \
+# bring the server back: fly.toml restores its memory
+fly deploy -a $APP --dockerfile Dockerfile.flyio --ha=false \
   --build-arg NORI_VERSION=<release-tag> --build-arg NORI_ARCH=<arch>
-fly scale memory 1024 -a $APP
 ```
 
 Three things that trip this up:
 
 - The image ref needs the `registry.fly.io/` prefix; the bare `$APP:deployment-...` form sends fly to Docker Hub.
 - Everything after `--` is command args only. The image entrypoint already provides the binary, so write `-- compact -data /data/nori`, not `-- /app/nori compact ...`.
-- One-off machines default to 256 MB. Fine for compact, but the final `fly deploy` plus `fly scale memory` is what restores the real server.
+- One-off machines default to 256 MB. Fine for compact; the final `fly deploy` brings back the server with the memory in `fly.toml` (an older `fly.toml` without a `[[vm]]` block needs `fly scale memory 1024` after it).
 
 Compact keeps a safety copy on the volume (`nori.bak-<timestamp>`, a directory copy of the old data dir); delete it with `rm -rf` from a one-off machine in a later maintenance window if disk gets tight. The data lives on the volume, not the machine, so stopping or destroying machines never touches it.
 

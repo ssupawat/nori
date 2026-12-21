@@ -1,13 +1,15 @@
 # Fly.io image: runs a release binary.
 #
-#   fly deploy --dockerfile Dockerfile.flyio --build-arg NORI_VERSION=v0.1.0 --build-arg NORI_ARCH=arm64
+#   fly deploy --dockerfile Dockerfile.flyio --build-arg NORI_VERSION=v0.3.0 --ha=false
 #
-# NORI_ARCH defaults to amd64; arm64 machines pass NORI_ARCH=arm64.
+# NORI_VERSION is required (a release tag); NORI_ARCH defaults to amd64,
+# arm64 machines pass NORI_ARCH=arm64.
 FROM alpine:3.21
-ARG NORI_VERSION=v0.1.0
+ARG NORI_VERSION
 ARG NORI_ARCH=amd64
 WORKDIR /app
 RUN set -eux; \
+    [ -n "${NORI_VERSION}" ] || { echo "set --build-arg NORI_VERSION=<release tag>, e.g. v0.3.0" >&2; exit 1; }; \
     apk add --no-cache curl unzip; \
     VER="${NORI_VERSION#v}"; \
     NAME="nori_${VER}_linux_${NORI_ARCH}"; \

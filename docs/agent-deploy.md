@@ -2,7 +2,7 @@
 
 1. Install flyctl if missing, then `fly auth login` and wait for the user to finish signing in.
 2. Ask the user for an app name and a region.
-3. Get the latest release tag `$TAG` of ssupawat/nori, and download `Dockerfile.flyio` and `fly.toml.example` (as `fly.toml`) from that tag. In `fly.toml` set `app` and `primary_region`, and add `[[vm]] memory = "1gb"`.
+3. Get the latest release tag `$TAG` of ssupawat/nori, and download `Dockerfile.flyio` and `fly.toml.example` (as `fly.toml`) from that tag. In `fly.toml` set `app` and `primary_region`; if it has no `[[vm]]` block, add `[[vm]] memory = "1gb"`.
 4. Run:
    ```sh
    fly apps create <name>

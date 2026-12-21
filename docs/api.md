@@ -1,6 +1,6 @@
 # API reference
 
-Authenticate with `Authorization: Bearer <token>` from `POST /api/login`. All values are strings, same as Sheets. One grammar everywhere: missing resource → 404, invalid input → 400, existing name on create or rename → 409, server or storage failure → 500 (retry later), create → 201 with the resource, update → 200 with the updated resource (password changes: `{"status":"ok"}`), delete → `{"status":"ok"}`, errors → `{"error":"..."}`.
+Authenticate with `Authorization: Bearer <token>`: a person's session token from `POST /api/login`, or an API key (`nri_...`) for agents and scripts (see [Humans vs machines](#humans-vs-machines)). All values are strings, same as Sheets. One grammar everywhere: missing resource → 404, invalid input → 400, existing name on create or rename → 409, server or storage failure → 500 (retry later), create → 201 with the resource, update → 200 with the updated resource (password changes: `{"status":"ok"}`), delete → `{"status":"ok"}`, errors → `{"error":"..."}`.
 
 ## Roles
 
@@ -73,7 +73,7 @@ GET    /llms.txt                plain-text handbook written for AI agents (login
 
 - **Humans** sign in with username/password (min 8 chars) and get a 7-day **sliding** session: it renews on use, so re-login only happens after a full week of inactivity. Browser frontends never embed credentials: they show a login form and use the human's session token.
 - **Machines** (AI agents, server-side scripts, cron jobs) use **API keys**: `nri_<hex>`, no expiry, revocable anytime, role attached (builder/viewer/editor/admin; new keys default to builder, which never sees a row). Created on the Access page (admin only); the full key is shown once and only its SHA-256 hash is stored. Same `Authorization: Bearer nri_...` header. Never ship a key inside browser frontend code.
-- `POST /api/login` is rate-limited per IP (10 attempts/minute → 429). Deploy behind TLS. Tokens travel in plain headers otherwise. The visitor IP is detected automatically: on Fly.io it comes from `Fly-Client-IP` (and from `CF-Connecting-IP` when the request transited Cloudflare); directly exposed anywhere else it is RemoteAddr; behind your own reverse proxy start with `-trust-proxy` so it counts visitors (`X-Forwarded-For`) instead of the proxy.
+- `POST /api/login` is rate-limited per IP (10 attempts/minute → 429). Every other request counts against a per-visitor budget, 240 a minute by default (→ 429 with `Retry-After`); see [configuration.md](configuration.md#rate-limit). Deploy behind TLS. Tokens travel in plain headers otherwise. The visitor IP is detected automatically: on Fly.io it comes from `Fly-Client-IP` (and from `CF-Connecting-IP` when the request transited Cloudflare); directly exposed anywhere else it is RemoteAddr; behind your own reverse proxy start with `-trust-proxy` so it counts visitors (`X-Forwarded-For`) instead of the proxy.
 
 ## Updating a number in place
 
