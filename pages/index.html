@@ -111,8 +111,8 @@
   .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .scroll{overflow-x:auto}
   table.sched{font-size:11.5px;min-width:640px}
-  table.sched th,table.sched td{padding:6px 8px;white-space:nowrap}
-  table.sched th:last-child,table.sched td:last-child{white-space:normal;min-width:240px}
+  table.sched th,table.sched td{padding:6px 5px;white-space:nowrap}
+  table.sched th:last-child,table.sched td:last-child{white-space:normal;min-width:100px}
   .pane{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
   .pane table{width:100%;border-collapse:collapse;font-size:13px}
   .pane th,.pane td{text-align:left;padding:8px 14px;border-bottom:1px solid var(--line)}
@@ -333,7 +333,7 @@
         <div class="card"><span class="label">One binary</span><p>No database to set up. One process over one file, durable on every write.</p></div>
         <div class="card"><span class="label">Import .xlsx</span><p>Every sheet becomes a table. Number and date columns are detected for you.</p></div>
         <div class="card"><span class="label">Accounts &amp; roles</span><p>A login for everyone on the team: admin, editor or viewer. Revocable keys for scripts.</p></div>
-        <div class="card"><span class="label">REST API</span><p>Filter, sort, page and increment. Docs written for coding agents.</p></div>
+        <div class="card"><span class="label">REST API</span><p>Filter, sort, page and increment. Your agent gets a key that sees the schema, not the data.</p></div>
         <div class="card"><span class="label">Audit &amp; backups</span><p>Every write is logged. Scheduled dumps to disk or an S3 bucket.</p></div>
         <div class="card"><span class="label">Your brand</span><p>Your business's name, color and logo on the dashboard and sign-in page.</p></div>
       </div>
